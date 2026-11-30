@@ -1,0 +1,411 @@
+<!doctype html>
+<html lang="he" dir="rtl" data-theme="lime">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#111111">
+<title>SOFIA App</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root,[data-theme="lime"]{--bg:#111111;--s1:#1b1b1b;--s2:#2B2B2B;--line:#363636;--ink:#F5F5F3;--mut:#D9D9D6;--dim:#8f8f8b;--acc:#CFFF4D;--acc2:#7BAF2E;--on:#111111;--glow:rgba(207,255,77,.22)}
+[data-theme="pink"]{--bg:#1F1F1F;--s1:#2a1c23;--s2:#3a2430;--line:#4c2e3c;--ink:#FDEFF5;--mut:#F7B9D3;--dim:#b98ea1;--acc:#D84C8C;--acc2:#7A1E3D;--on:#FDEFF5;--glow:rgba(216,76,140,.28)}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{font-family:Rubik,system-ui,sans-serif;background:#0b0b0b;color:var(--ink);display:flex;align-items:center;justify-content:center;gap:60px;min-height:100%}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+input{font:inherit;color:var(--ink)}
+a{color:inherit;text-decoration:none}
+.side{display:none;max-width:300px;color:#ddd}
+.side h1{font-size:44px;line-height:1;font-weight:900;margin-bottom:14px;color:#fff}
+.side p{color:#999;line-height:1.6;font-size:15px}
+.side a{display:inline-block;margin-top:16px;color:var(--acc);font-weight:700}
+@media(min-width:900px){.side{display:block}}
+.device{width:100%;height:100svh;background:var(--bg);position:relative;overflow:hidden;transition:background .4s}
+@media(min-width:500px){.device{width:390px;height:min(844px,94vh);border-radius:48px;box-shadow:0 0 0 12px #000,0 0 0 14px #2a2a2a,0 40px 120px rgba(0,0,0,.6)}}
+.scr{position:absolute;inset:0;display:flex;flex-direction:column}
+.body{flex:1;overflow-y:auto;padding:14px 18px 110px;scrollbar-width:none}
+.body::-webkit-scrollbar{display:none}
+.top{display:flex;align-items:center;gap:10px;padding:18px 18px 6px;min-height:64px}
+@media(min-width:500px){.top{padding-top:28px}}
+.top h2{font-size:22px;font-weight:900;flex:1}
+.ib{width:40px;height:40px;border-radius:14px;background:var(--s2);display:grid;place-items:center;flex:none}
+.ib svg{width:20px;height:20px}
+[dir="rtl"] .flip{transform:scaleX(-1)}
+.ava{width:40px;height:40px;border-radius:50%;object-fit:cover;object-position:50% 10%;border:2px solid var(--acc)}
+.card{background:var(--s1);border:1px solid var(--line);border-radius:22px;padding:16px;margin-bottom:12px}
+.lbl{font-size:12px;color:var(--dim);letter-spacing:.04em}
+.h{font-size:18px;font-weight:700}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;padding:16px;border-radius:18px;background:var(--acc);color:var(--on);font-weight:700;font-size:16px;box-shadow:0 10px 30px var(--glow);transition:transform .15s}
+.btn:active{transform:scale(.97)}
+.btn.g{background:var(--s2);color:var(--ink);box-shadow:none}
+.btn.sm{padding:10px 14px;font-size:14px;width:auto;border-radius:14px}
+.pill{display:inline-block;font-size:11px;padding:4px 9px;border-radius:999px;background:var(--s2);color:var(--mut)}
+.pill.a{background:var(--acc);color:var(--on)}
+.row{display:flex;align-items:center;gap:12px}
+.grow{flex:1;min-width:0}
+.muted{color:var(--dim);font-size:13px;line-height:1.5}
+
+/* nav */
+.nav{position:absolute;inset:auto 12px 12px 12px;height:70px;border-radius:24px;background:color-mix(in srgb,var(--s1) 88%,transparent);backdrop-filter:blur(16px);border:1px solid var(--line);display:flex;justify-content:space-around;align-items:center;z-index:5}
+@media(min-width:500px){.nav{bottom:18px}}
+.nav button{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:10px;color:var(--dim);padding:6px 8px;border-radius:14px;min-width:58px}
+.nav button svg{width:22px;height:22px}
+.nav button.on{color:var(--acc)}
+
+/* login */
+.login{position:absolute;inset:0;background:#000}
+.login img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 10%;opacity:.8}
+.login::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,var(--bg) 38%,transparent 75%)}
+.login .in{position:absolute;inset:auto 0 0 0;z-index:1;padding:24px 22px 34px}
+.logo{font-weight:900;letter-spacing:.18em;font-size:15px;direction:ltr;display:inline-block}
+.logo b{color:var(--acc)}
+.login h1{font-size:40px;line-height:1;font-weight:900;margin:12px 0 8px}
+.login h1 em{font-style:normal;color:var(--acc)}
+.field{width:100%;padding:16px 18px;border-radius:18px;border:1.5px solid var(--line);background:var(--s1);font-size:18px;direction:ltr;text-align:left;letter-spacing:.05em;margin:14px 0 10px}
+.field:focus{outline:none;border-color:var(--acc)}
+.seg{display:flex;gap:4px;background:var(--s2);border-radius:14px;padding:4px;direction:ltr}
+.seg button{flex:1;padding:8px 10px;border-radius:10px;font-size:13px;font-weight:500;color:var(--dim)}
+.seg button.on{background:var(--acc);color:var(--on)}
+.demo-note{font-size:11px;color:var(--dim);text-align:center;margin-top:10px}
+
+/* home hero */
+.today{position:relative;border-radius:26px;overflow:hidden;height:260px;margin-bottom:12px;background:#000}
+.today img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 15%}
+.today::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.85),transparent 60%)}
+.today .in{position:absolute;inset:auto 0 0 0;padding:18px;z-index:1;color:#fff}
+.today h3{font-size:26px;font-weight:900;line-height:1.05;margin:6px 0 12px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}
+.stat{background:var(--s1);border:1px solid var(--line);border-radius:18px;padding:12px;text-align:center}
+.stat b{display:block;font-size:24px;font-weight:900;color:var(--acc);direction:ltr}
+.stat span{font-size:11px;color:var(--dim)}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
+.tile{border-radius:22px;padding:16px;min-height:120px;display:flex;flex-direction:column;justify-content:space-between;text-align:start;background:var(--s1);border:1px solid var(--line)}
+.tile.a{background:var(--acc);color:var(--on);border-color:var(--acc)}
+.tile .em{font-size:26px}
+.tile b{font-size:16px}
+.tile small{font-size:12px;opacity:.7}
+.week{display:flex;justify-content:space-between;gap:6px;margin-top:10px;direction:ltr}
+.week div{flex:1;text-align:center;font-size:10px;color:var(--dim)}
+.week i{display:block;height:46px;border-radius:10px;background:var(--s2);margin-bottom:5px;position:relative;overflow:hidden}
+.week i::after{content:"";position:absolute;inset:auto 0 0 0;height:var(--h,0%);background:var(--acc);border-radius:10px}
+
+/* programs */
+.filt{display:flex;gap:6px;overflow-x:auto;margin-bottom:12px;scrollbar-width:none}
+.filt button{flex:none;padding:8px 14px;border-radius:999px;background:var(--s2);font-size:13px;color:var(--mut)}
+.filt button.on{background:var(--ink);color:var(--bg)}
+.pcard{display:flex;gap:12px;align-items:center;text-align:start;width:100%}
+.pcard img{width:84px;height:104px;border-radius:16px;object-fit:cover;object-position:50% 15%;flex:none}
+.pcard .tg{display:flex;gap:4px;flex-wrap:wrap;margin-top:6px}
+
+/* program detail */
+.cover{position:relative;height:300px;margin:-14px -18px 14px;background:#000}
+.cover img{width:100%;height:100%;object-fit:cover;object-position:50% 15%}
+.cover::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,var(--bg),transparent 55%)}
+.cover .in{position:absolute;inset:auto 18px 10px;z-index:1}
+.cover h2{font-size:30px;font-weight:900;line-height:1.05}
+.exr{display:flex;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.exr:last-child{border:0}
+.exr img{width:54px;height:72px;border-radius:12px;object-fit:cover;flex:none}
+.exr .num{width:54px;height:72px;border-radius:12px;background:var(--s2);display:grid;place-items:center;color:var(--dim);font-weight:900;flex:none}
+
+/* workout */
+.vwrap{position:relative;border-radius:22px;overflow:hidden;background:#000;aspect-ratio:9/12;margin-bottom:12px}
+.vwrap video{width:100%;height:100%;object-fit:cover;display:block}
+.dots{display:flex;gap:6px;justify-content:center;margin-bottom:12px}
+.dots i{width:22px;height:5px;border-radius:5px;background:var(--s2)}
+.dots i.on{background:var(--acc)}
+.sets{width:100%;border-collapse:collapse;font-size:14px}
+.sets th{font-size:11px;color:var(--dim);font-weight:500;padding:4px;text-align:center}
+.sets td{padding:5px 4px;text-align:center}
+.sets input{width:100%;max-width:84px;padding:10px 6px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);text-align:center;direction:ltr;font-size:16px}
+.sets input:focus{outline:none;border-color:var(--acc)}
+.ck{width:40px;height:40px;border-radius:12px;border:1.5px solid var(--line);display:grid;place-items:center;font-weight:900}
+.ck.y{background:var(--acc);border-color:var(--acc);color:var(--on)}
+.sets tr.done input{opacity:.6}
+
+/* nutrition */
+.mac{margin:10px 0}
+.mac .row{justify-content:space-between;font-size:14px}
+.bar{height:10px;border-radius:10px;background:var(--s2);overflow:hidden;margin-top:6px}
+.bar i{display:block;height:100%;background:var(--acc);border-radius:10px;transition:width .4s}
+.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.g3 label{font-size:11px;color:var(--dim)}
+.g3 input,.inp{width:100%;padding:11px 10px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);font-size:15px;margin-top:4px}
+.g3 input{direction:ltr;text-align:center}
+.g3 input:focus,.inp:focus{outline:none;border-color:var(--acc)}
+.food{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid var(--line);font-size:14px}
+.food:last-child{border:0}
+.food .n{direction:ltr;color:var(--dim);font-size:12px}
+
+/* moment */
+.breath{width:230px;height:230px;margin:20px auto;border-radius:50%;display:grid;place-items:center;position:relative}
+.breath::before{content:"";position:absolute;inset:0;border-radius:50%;background:conic-gradient(var(--acc) var(--p,0%),var(--s2) 0)}
+.breath::after{content:"";position:absolute;inset:8px;border-radius:50%;background:var(--bg)}
+.breath i{position:absolute;inset:30px;border-radius:50%;background:var(--acc);opacity:.25;z-index:1;transform:scale(.6)}
+.breath.run i{animation:br 8s ease-in-out infinite}
+@keyframes br{0%,100%{transform:scale(.6)}50%{transform:scale(1)}}
+.breath b{position:relative;z-index:2;font-size:46px;font-weight:900;direction:ltr}
+.phase{text-align:center;font-size:18px;font-weight:700;color:var(--acc);min-height:26px}
+
+/* profile */
+.li{display:flex;align-items:center;gap:12px;padding:14px 0;border-bottom:1px solid var(--line);width:100%;text-align:start}
+.li:last-child{border:0}
+.sw{width:50px;height:30px;border-radius:30px;background:var(--s2);position:relative;flex:none;transition:background .2s}
+.sw::after{content:"";position:absolute;top:3px;inset-inline-start:3px;width:24px;height:24px;border-radius:50%;background:var(--ink);transition:inset-inline-start .2s}
+.sw.on{background:var(--acc)}
+.sw.on::after{inset-inline-start:23px;background:var(--on)}
+
+/* sheet + toast */
+.dim{position:absolute;inset:0;background:rgba(0,0,0,.6);z-index:20;display:flex;align-items:flex-end}
+.sheet{width:100%;background:var(--s1);border-radius:28px 28px 0 0;padding:22px 20px 34px;animation:su .25s ease-out}
+@keyframes su{from{transform:translateY(100%)}}
+.sheet h3{font-size:22px;font-weight:900;margin-bottom:6px}
+.toast{position:absolute;top:60px;left:50%;transform:translateX(-50%);background:var(--acc);color:var(--on);padding:10px 18px;border-radius:999px;font-weight:700;font-size:14px;z-index:30;white-space:nowrap;animation:fd 2.2s forwards}
+@keyframes fd{0%{opacity:0;transform:translate(-50%,-10px)}12%,80%{opacity:1;transform:translate(-50%,0)}100%{opacity:0}}
+.fade{animation:fi .25s ease-out}
+@keyframes fi{from{opacity:0;transform:translateY(8px)}}
+</style>
+</head>
+<body>
+<div class="side">
+  <h1>SOFIA<br>app</h1>
+  <p id="sideTxt"></p>
+  <a href="site2.html" id="sideLink"></a>
+</div>
+<div class="device" id="dev"></div>
+
+<script>
+const IC={
+home:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>',
+prog:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 7v10M18 7v10M3 10v4M21 10v4M6 12h12"/></svg>',
+food:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M7 3v8a3 3 0 0 0 3 3v7M10 3v6M4 3v6a3 3 0 0 0 3 3M17 3c-2 0-3 3-3 6s1 4 3 4v8"/></svg>',
+stat:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>',
+me:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg>',
+back:'<svg class="flip" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>',
+wa:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-3.3-.8-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.3.5-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.6-.1l2 .9c.3.1.5.2.5.3.1.1.1.7-.1 1.3z"/></svg>'
+};
+const EX={
+ upper:{v:"video/upper.mp4",p:"img/poster-upper.jpg"},
+ glutes:{v:"video/glutes.mp4",p:"img/poster-glutes.jpg"},
+ squat:{v:"video/squat.mp4",p:"img/poster-squat.jpg",mute:1}
+};
+const PROGS=[
+ {id:"home-beg",img:"img/home-1.webp",tags:["home","beg"],ex:["squat","glutes","upper"]},
+ {id:"glutes",img:"img/poster-glutes.jpg",tags:["home","gym","glute"],ex:["glutes","squat"]},
+ {id:"upper",img:"img/poster-upper.jpg",tags:["gym","adv","shoulder"],ex:["upper"]},
+ {id:"home-adv",img:"img/home-2.webp",tags:["home","adv"],ex:[]}
+];
+const T={
+he:{side:"אפליקציית הדגמה ל־Android ול־iPhone. אפשר ללחוץ על הכול: כניסה, תוכנית, יומן סטים, תזונה, ״רגע בשבילך״ והגדרות. הנתונים נשמרים רק בדפדפן הזה.",sideLink:"← לאתר",
+tagline:"אימון בבית<br>או בחדר הכושר, <em>בקצב שלך.</em>",phone:"מספר טלפון",sendCode:"שליחת קוד SMS",code:"הזיני את הקוד שקיבלת",confirm:"כניסה",demoNote:"הדגמה: לא נשלח SMS ולא נוצר חשבון. כל קוד יעבוד.",
+nHome:"בית",nProg:"תוכניות",nFood:"תזונה",nStat:"התקדמות",nMe:"פרופיל",
+hi:"היי 👋",todayL:"האימון הבא שלך",startW:"להתחיל אימון",workouts:"אימונים",sets:"סטים",moments:"רגעים",
+tMoment:"רגע בשבילך",tMomentS:"3 דקות",tFood:"יומן תזונה",tFoodS:"חלבון · פחמימות · שומן",week:"השבוע",
+fAll:"הכול",home:"בית",gym:"חדר כושר",beg:"מתחילות",adv:"מתקדמות",glute:"ישבן",shoulder:"כתפיים",
+"home-beg":"מתחילות בבית","glutes":"ישבן — בית וחדר כושר","upper":"כתפיים ופלג עליון","home-adv":"מתקדמות בבית",
+exCount:n=>n?`${n} תרגילים עם הדגמה`:"בצילום — בקרוב",soon:"בקרוב",
+exs:"תרגילים",exUpper:"פלג גוף עליון",exGlutes:"ישבן עם גומייה וכיסא",exSquat:"סקוואט עם הרמת ידיים",
+target:"יעד הסטים והחזרות יוגדר על ידי סופיה",buy:"תוכנית בודדת · מנוי",buyNote:"מחיר ומשך גישה — בהחלטה. אין חיוב בהדגמה.",
+set:"סט",kg:"ק״ג",reps:"חזרות",addSet:"+ סט",next:"לתרגיל הבא",prev:"הקודם",finish:"סיום ושמירה",noAudio:"ללא קול",
+needSet:"סמני לפחות סט אחד כדי לשמור",saved:"האימון נשמר ✓",videoNote:"צפייה בהדגמה אינה נחשבת השלמה — רק סימון סטים.",
+goals:"היעדים שלך (גרם)",goalsNote:"היעדים מוזנים ידנית על ידך.",prot:"חלבון",carb:"פחמימות",fat:"שומן",todayLog:"היום",addFood:"הוספת מזון",foodName:"מה אכלת?",add:"הוספה",empty:"עוד אין רישומים היום",
+recipes:"מתכונים ומדריך התזונה של סופיה",recipesS:"התוכן המקורי שלה — בהכנה",
+history:"היסטוריה",noHist:"עוד אין אימונים שמורים. האימון הראשון מחכה לך.",momentName:"רגע בשבילך",
+momD:"שלוש דקות של תנועה ונשימה, בקצב שלך.",inh:"שאיפה",exh:"נשיפה",start:"להתחיל",pause:"להשהות",momDone:"כל הכבוד על הרגע הזה ✓",
+lang:"שפה",theme:"צבעים",lime:"ליים",pink:"ורוד",rem:"תזכורות לאימון",remS:"רק בהסכמתך, אפשר לכבות בכל רגע",
+remQ:"להפעיל תזכורות?",remQS:"נשלח תזכורת לאימון לפי הבחירה שלך. אפשר לבטל בכל רגע בהגדרות. (בהדגמה לא נשלחות התראות.)",yes:"כן, להפעיל",no:"לא עכשיו",
+support:"תמיכה טכנית ב־WhatsApp",privacy:"מדיניות פרטיות",reset:"איפוס נתוני ההדגמה",logout:"יציאה",resetQ:"למחוק את כל נתוני ההדגמה?",del:"מחיקה",cancel:"ביטול",nextProg:"סיימת? הצעה לתוכנית המשך תופיע כאן"},
+ru:{side:"Демо-приложение для Android и iPhone. Всё кликабельно: вход, программа, дневник подходов, питание, «Момент для себя» и настройки. Данные хранятся только в этом браузере.",sideLink:"К сайту →",
+tagline:"Тренировки дома<br>или в зале, <em>в твоём ритме.</em>",phone:"Номер телефона",sendCode:"Получить SMS-код",code:"Введи полученный код",confirm:"Войти",demoNote:"Демо: SMS не отправляется, аккаунт не создаётся. Подойдёт любой код.",
+nHome:"Главная",nProg:"Программы",nFood:"Питание",nStat:"Прогресс",nMe:"Профиль",
+hi:"Привет 👋",todayL:"Твоя следующая тренировка",startW:"Начать тренировку",workouts:"тренировки",sets:"подходы",moments:"моменты",
+tMoment:"Момент для себя",tMomentS:"3 минуты",tFood:"Дневник питания",tFoodS:"белки · углеводы · жиры",week:"Эта неделя",
+fAll:"Все",home:"Дом",gym:"Зал",beg:"Новичкам",adv:"Продвинутым",glute:"Ягодицы",shoulder:"Плечи",
+"home-beg":"Новичкам дома","glutes":"Ягодицы — дом и зал","upper":"Плечи и верх тела","home-adv":"Продвинутым дома",
+exCount:n=>n?`${n} упр. с демо`:"Съёмка — скоро",soon:"Скоро",
+exs:"Упражнения",exUpper:"Верх тела",exGlutes:"Ягодицы с резинкой и стулом",exSquat:"Присед с подъёмом рук",
+target:"Подходы и повторы определит София",buy:"Программа · подписка",buyNote:"Цена и срок доступа — обсуждаются. В демо без оплаты.",
+set:"Подход",kg:"кг",reps:"повт.",addSet:"+ подход",next:"Следующее",prev:"Назад",finish:"Завершить и сохранить",noAudio:"без звука",
+needSet:"Отметь хотя бы один подход",saved:"Тренировка сохранена ✓",videoNote:"Просмотр демо не засчитывается — только отмеченные подходы.",
+goals:"Твои цели (г)",goalsNote:"Цели вводятся тобой вручную.",prot:"Белки",carb:"Углеводы",fat:"Жиры",todayLog:"Сегодня",addFood:"Добавить еду",foodName:"Что ты съела?",add:"Добавить",empty:"Сегодня пока нет записей",
+recipes:"Рецепты и гид по питанию Софии",recipesS:"Её оригинальный контент — готовится",
+history:"История",noHist:"Пока нет сохранённых тренировок. Первая ждёт тебя.",momentName:"Момент для себя",
+momD:"Три минуты движения и дыхания в твоём темпе.",inh:"Вдох",exh:"Выдох",start:"Начать",pause:"Пауза",momDone:"Отличный момент ✓",
+lang:"Язык",theme:"Цвета",lime:"Лайм",pink:"Розовый",rem:"Напоминания о тренировке",remS:"Только с твоего согласия, отключаются в любой момент",
+remQ:"Включить напоминания?",remQS:"Мы будем напоминать о тренировке. Можно отключить в настройках. (В демо уведомления не отправляются.)",yes:"Да, включить",no:"Не сейчас",
+support:"Техподдержка в WhatsApp",privacy:"Политика конфиденциальности",reset:"Сбросить демо-данные",logout:"Выйти",resetQ:"Удалить все демо-данные?",del:"Удалить",cancel:"Отмена",nextProg:"Закончила? Здесь появится следующая программа"},
+en:{side:"A demo app for Android and iPhone. Everything is tappable: login, a program, the set log, nutrition, “A moment for you” and settings. Data stays in this browser only.",sideLink:"To the site →",
+tagline:"Train at home<br>or in the gym, <em>at your pace.</em>",phone:"Phone number",sendCode:"Send SMS code",code:"Enter the code you received",confirm:"Log in",demoNote:"Demo: no SMS is sent and no account is created. Any code works.",
+nHome:"Home",nProg:"Programs",nFood:"Food",nStat:"Progress",nMe:"Profile",
+hi:"Hi 👋",todayL:"Your next workout",startW:"Start workout",workouts:"workouts",sets:"sets",moments:"moments",
+tMoment:"A moment for you",tMomentS:"3 minutes",tFood:"Nutrition log",tFoodS:"protein · carbs · fat",week:"This week",
+fAll:"All",home:"Home",gym:"Gym",beg:"Beginner",adv:"Advanced",glute:"Glutes",shoulder:"Shoulders",
+"home-beg":"Home · Beginner","glutes":"Glutes — home & gym","upper":"Shoulders & upper body","home-adv":"Home · Advanced",
+exCount:n=>n?`${n} exercises with demos`:"Filming — coming soon",soon:"Soon",
+exs:"Exercises",exUpper:"Upper body",exGlutes:"Glutes with band and chair",exSquat:"Squat with arm raise",
+target:"Sofia will set the sets and reps",buy:"Single program · membership",buyNote:"Price and access length TBD. No charge in the demo.",
+set:"Set",kg:"kg",reps:"reps",addSet:"+ set",next:"Next exercise",prev:"Back",finish:"Finish & save",noAudio:"no audio",
+needSet:"Tick at least one set to save",saved:"Workout saved ✓",videoNote:"Watching a demo doesn't count — only ticked sets do.",
+goals:"Your goals (g)",goalsNote:"Goals are entered manually by you.",prot:"Protein",carb:"Carbs",fat:"Fat",todayLog:"Today",addFood:"Add food",foodName:"What did you eat?",add:"Add",empty:"No entries yet today",
+recipes:"Sofia's recipes & nutrition guide",recipesS:"Her original content — in preparation",
+history:"History",noHist:"No saved workouts yet. Your first one is waiting.",momentName:"A moment for you",
+momD:"Three minutes of movement and breath, at your own pace.",inh:"Breathe in",exh:"Breathe out",start:"Start",pause:"Pause",momDone:"Nice moment ✓",
+lang:"Language",theme:"Colours",lime:"Lime",pink:"Pink",rem:"Workout reminders",remS:"Only with your consent, turn off any time",
+remQ:"Turn on reminders?",remQS:"We'll remind you to train. You can turn this off in settings. (No notifications are sent in the demo.)",yes:"Yes, turn on",no:"Not now",
+support:"WhatsApp tech support",privacy:"Privacy policy",reset:"Reset demo data",logout:"Log out",resetQ:"Delete all demo data?",del:"Delete",cancel:"Cancel",nextProg:"Finished? A follow-up program offer will appear here"}
+};
+const EXNAME={upper:"exUpper",glutes:"exGlutes",squat:"exSquat"};
+
+/* ---------- state ---------- */
+const KEY="sofia-app-demo";
+const blank=()=>({lang:"he",theme:"lime",logged:false,history:[],goals:{p:"",c:"",f:""},food:[],rem:false});
+let D=blank();
+try{const s=JSON.parse(localStorage.getItem(KEY));if(s)D=Object.assign(blank(),s)}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(D))}catch(e){}};
+let S={scr:D.logged?"home":"login",step:0,filter:"all",prog:null,ex:0,log:{},mom:{left:180,iv:null}};
+const t=k=>T[D.lang][k]??k;
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const dev=document.getElementById("dev");
+const todayStr=()=>new Date().toISOString().slice(0,10);
+
+function apply(){
+  document.documentElement.lang=D.lang;document.documentElement.dir=D.lang==="he"?"rtl":"ltr";
+  document.documentElement.dataset.theme=D.theme;
+  document.getElementById("sideTxt").textContent=t("side");document.getElementById("sideLink").textContent=t("sideLink");
+}
+function go(scr,extra){if(S.mom.iv&&scr!=="moment"){clearInterval(S.mom.iv);S.mom.iv=null}Object.assign(S,{scr},extra||{});render();const b=dev.querySelector(".body");if(b)b.scrollTop=0}
+function toast(msg){const d=document.createElement("div");d.className="toast";d.textContent=msg;dev.appendChild(d);setTimeout(()=>d.remove(),2300)}
+function sheet(html){const d=document.createElement("div");d.className="dim";d.innerHTML=`<div class="sheet">${html}</div>`;d.onclick=e=>{if(e.target===d)d.remove()};dev.appendChild(d);return d}
+
+const nav=()=>`<nav class="nav">${[["home","home","nHome"],["programs","prog","nProg"],["food","food","nFood"],["progress","stat","nStat"],["profile","me","nMe"]].map(([s,i,k])=>`<button data-go="${s}" class="${S.scr===s||(s==="programs"&&["program","workout"].includes(S.scr))?"on":""}">${IC[i]}${t(k)}</button>`).join("")}</nav>`;
+const topBar=(title,back)=>`<div class="top">${back?`<button class="ib" data-go="${back}">${IC.back}</button>`:""}<h2>${title}</h2>${back?"":`<img class="ava" src="img/style.webp" alt="">`}</div>`;
+const langSeg=()=>`<div class="seg">${[["he","עב"],["ru","RU"],["en","EN"]].map(([l,n])=>`<button data-lang="${l}" class="${D.lang===l?"on":""}">${n}</button>`).join("")}</div>`;
+
+/* ---------- screens ---------- */
+const V={
+login(){return `<div class="login"><img src="img/stage.jpg" alt=""><div class="in fade">
+  ${langSeg()}<div style="height:18px"></div>
+  <span class="logo">SOFIA<b>.</b>APP</span>
+  <h1>${t("tagline")}</h1>
+  ${S.step===0?`<input class="field" id="ph" inputmode="tel" placeholder="+972 5X XXX XXXX" aria-label="${t("phone")}"><button class="btn" data-act="sendCode">${t("sendCode")}</button>`
+  :`<p class="muted" style="margin-top:10px">${t("code")}</p><input class="field" id="cd" inputmode="numeric" maxlength="6" placeholder="• • • •" style="text-align:center;letter-spacing:.5em"><button class="btn" data-act="login">${t("confirm")}</button>`}
+  <p class="demo-note">${t("demoNote")}</p></div></div>`},
+
+home(){const p=PROGS[0];const ws=D.history.filter(h=>h.type==="workout");const setsN=ws.reduce((a,h)=>a+h.sets,0);const ms=D.history.filter(h=>h.type==="evening").length;
+  const days=[...Array(7)].map((_,i)=>{const d=new Date();d.setDate(d.getDate()-6+i);const k=d.toISOString().slice(0,10);const n=D.history.filter(h=>h.date===k).length;return {n,l:d.toLocaleDateString(D.lang,{weekday:"narrow"})}});
+  return topBar(t("hi"))+`<div class="body fade">
+  <div class="today"><img src="${p.img}" alt=""><div class="in"><span class="pill a">${t("todayL")}</span><h3>${t(p.id)}</h3><button class="btn sm" data-act="openProg" data-id="${p.id}">${t("startW")} →</button></div></div>
+  <div class="stats"><div class="stat"><b>${ws.length}</b><span>${t("workouts")}</span></div><div class="stat"><b>${setsN}</b><span>${t("sets")}</span></div><div class="stat"><b>${ms}</b><span>${t("moments")}</span></div></div>
+  <div class="tiles"><button class="tile a" data-go="moment"><span class="em">◐</span><span><b>${t("tMoment")}</b><br><small>${t("tMomentS")}</small></span></button>
+  <button class="tile" data-go="food"><span class="em">🥗</span><span><b>${t("tFood")}</b><br><small>${t("tFoodS")}</small></span></button></div>
+  <div class="card"><div class="lbl">${t("week")}</div><div class="week">${days.map(d=>`<div><i style="--h:${Math.min(100,d.n*50)}%"></i>${d.l}</div>`).join("")}</div></div>
+  </div>`+nav()},
+
+programs(){const f=S.filter;const list=PROGS.filter(p=>f==="all"||p.tags.includes(f));
+  return topBar(t("nProg"))+`<div class="body fade"><div class="filt">${["all","home","gym","beg","adv"].map(k=>`<button data-filter="${k}" class="${f===k?"on":""}">${t(k==="all"?"fAll":k)}</button>`).join("")}</div>
+  ${list.map(p=>`<button class="card pcard" data-act="openProg" data-id="${p.id}"><img src="${p.img}" alt=""><div class="grow"><div class="h">${t(p.id)}</div><div class="muted">${t("exCount")(p.ex.length)}</div><div class="tg">${p.tags.map(g=>`<span class="pill">${t(g)}</span>`).join("")}</div></div></button>`).join("")}
+  </div>`+nav()},
+
+program(){const p=PROGS.find(x=>x.id===S.prog);
+  return `<div class="body fade" style="padding-top:14px"><div class="cover"><img src="${p.img}" alt=""><div class="in"><div class="row" style="gap:6px;margin-bottom:8px">${p.tags.map(g=>`<span class="pill a">${t(g)}</span>`).join("")}</div><h2>${t(p.id)}</h2></div></div>
+  <button class="ib" data-go="programs" style="position:absolute;top:28px;inset-inline-start:18px;z-index:3">${IC.back}</button>
+  <div class="card"><div class="lbl">${t("exs")}</div>
+  ${p.ex.length?p.ex.map((e,i)=>`<div class="exr"><img src="${EX[e].p}" alt=""><div class="grow"><div class="h" style="font-size:16px">${t(EXNAME[e])}</div><div class="muted">${t("target")}</div></div></div>`).join("")
+   :[1,2,3].map(i=>`<div class="exr"><div class="num">${i}</div><div class="grow"><div class="h" style="font-size:16px;color:var(--dim)">${t("soon")}</div></div></div>`).join("")}
+  </div>
+  <div class="card"><div class="row"><div class="grow"><div class="h" style="font-size:16px">${t("buy")}</div><div class="muted">${t("buyNote")}</div></div></div></div>
+  ${p.ex.length?`<button class="btn" data-act="startW">${t("startW")} →</button>`:""}
+  </div>`},
+
+workout(){const p=PROGS.find(x=>x.id===S.prog);const e=p.ex[S.ex];const rows=S.log[e]||(S.log[e]=[{w:"",r:"",d:false},{w:"",r:"",d:false},{w:"",r:"",d:false}]);const last=S.ex===p.ex.length-1;
+  return topBar(t(EXNAME[e]),"program")+`<div class="body fade">
+  <div class="dots">${p.ex.map((_,i)=>`<i class="${i<=S.ex?"on":""}"></i>`).join("")}</div>
+  <div class="vwrap"><video src="${EX[e].v}" poster="${EX[e].p}" controls playsinline preload="metadata" ${EX[e].mute?"muted":""}></video>${EX[e].mute?`<span class="pill" style="position:absolute;top:10px;inset-inline-start:10px">${t("noAudio")}</span>`:""}</div>
+  <p class="muted" style="margin-bottom:10px">${t("videoNote")}</p>
+  <div class="card"><table class="sets"><tr><th>${t("set")}</th><th>${t("kg")}</th><th>${t("reps")}</th><th></th></tr>
+  ${rows.map((r,i)=>`<tr class="${r.d?"done":""}"><td><b>${i+1}</b></td><td><input inputmode="decimal" data-set="${i}" data-f="w" value="${esc(r.w)}" placeholder="—"></td><td><input inputmode="numeric" data-set="${i}" data-f="r" value="${esc(r.r)}" placeholder="—"></td><td><button class="ck ${r.d?"y":""}" data-tick="${i}">${r.d?"✓":""}</button></td></tr>`).join("")}
+  </table><button class="btn g sm" style="margin-top:10px" data-act="addSet">${t("addSet")}</button></div>
+  <div class="row">${S.ex>0?`<button class="btn g" style="flex:1" data-act="prevEx">${t("prev")}</button>`:""}<button class="btn" style="flex:2" data-act="${last?"finish":"nextEx"}">${last?t("finish"):t("next")+" →"}</button></div>
+  </div>`},
+
+food(){const g=D.goals;const today=D.food.filter(f=>f.date===todayStr());const sum=k=>today.reduce((a,f)=>a+(+f[k]||0),0);
+  const mac=(k,l)=>{const s=sum(k),go=+g[k]||0;return `<div class="mac"><div class="row"><span>${t(l)}</span><span style="direction:ltr">${s} / ${go||"—"} g</span></div><div class="bar"><i style="width:${go?Math.min(100,s/go*100):0}%"></i></div></div>`};
+  return topBar(t("nFood"))+`<div class="body fade">
+  <div class="card"><div class="lbl">${t("todayLog")}</div>${mac("p","prot")}${mac("c","carb")}${mac("f","fat")}</div>
+  <div class="card"><div class="lbl" style="margin-bottom:8px">${t("goals")}</div><div class="g3">${[["p","prot"],["c","carb"],["f","fat"]].map(([k,l])=>`<div><label>${t(l)}</label><input inputmode="numeric" data-goal="${k}" value="${esc(g[k])}" placeholder="—"></div>`).join("")}</div><p class="muted" style="margin-top:8px">${t("goalsNote")}</p></div>
+  <div class="card"><div class="lbl">${t("addFood")}</div><input class="inp" id="fn" placeholder="${t("foodName")}" style="margin:8px 0">
+   <div class="g3">${[["p","prot"],["c","carb"],["f","fat"]].map(([k,l])=>`<div><label>${t(l)}</label><input inputmode="decimal" id="f${k}" placeholder="0"></div>`).join("")}</div>
+   <button class="btn sm" style="margin-top:10px" data-act="addFood">${t("add")}</button>
+   <div style="margin-top:8px">${today.length?today.map((f,i)=>`<div class="food"><span>${esc(f.n)}</span><span class="n">P${f.p} · C${f.c} · F${f.f}</span></div>`).join(""):`<p class="muted" style="margin-top:6px">${t("empty")}</p>`}</div></div>
+  <div class="card row"><span style="font-size:28px">📖</span><div class="grow"><div class="h" style="font-size:15px">${t("recipes")}</div><div class="muted">${t("recipesS")}</div></div><span class="pill">${t("soon")}</span></div>
+  </div>`+nav()},
+
+progress(){const hs=[...D.history].reverse();
+  return topBar(t("nStat"))+`<div class="body fade"><div class="card"><div class="lbl" style="margin-bottom:6px">${t("history")}</div>
+  ${hs.length?hs.map(h=>`<div class="li"><span style="font-size:22px">${h.type==="evening"?"◐":"✓"}</span><div class="grow"><div class="h" style="font-size:15px">${h.type==="evening"?t("momentName"):t(h.prog)}</div><div class="muted"><bdi>${new Date(h.date).toLocaleDateString(D.lang,{day:"numeric",month:"short"})}</bdi>${h.sets?` · <bdi>${h.sets} ${t("sets")}</bdi>`:""}${h.vol?` · <bdi dir="ltr">${h.vol} ${t("kg")}</bdi>`:""}</div></div></div>`).join(""):`<p class="muted">${t("noHist")}</p>`}
+  </div><div class="card muted">${t("nextProg")}</div></div>`+nav()},
+
+moment(){const m=S.mom;const p=(180-m.left)/180*100;const ph=m.iv?(Math.floor((180-m.left)/4)%2?t("exh"):t("inh")):"";
+  return topBar(t("momentName"),"home")+`<div class="body fade" style="text-align:center">
+  <p class="muted" style="font-size:15px;margin-top:6px">${t("momD")}</p>
+  <div class="breath ${m.iv?"run":""}" style="--p:${p}%"><i></i><b id="mt">${Math.floor(m.left/60)}:${String(m.left%60).padStart(2,"0")}</b></div>
+  <div class="phase" id="mph">${ph}</div>
+  <button class="btn" style="margin-top:18px" data-act="mom">${m.iv?t("pause"):t("start")}</button>
+  </div>`},
+
+profile(){return topBar(t("nMe"))+`<div class="body fade">
+  <div class="card row"><img class="ava" src="img/style.webp" style="width:56px;height:56px" alt=""><div class="grow"><div class="h">SOFIA<span style="color:var(--acc)">.</span>APP</div><div class="muted" style="direction:ltr;text-align:start">+972 •• ••• ••••</div></div></div>
+  <div class="card"><div class="lbl" style="margin-bottom:8px">${t("lang")}</div>${langSeg()}
+   <div class="lbl" style="margin:14px 0 8px">${t("theme")}</div><div class="seg"><button data-theme-set="lime" class="${D.theme==="lime"?"on":""}">${t("lime")}</button><button data-theme-set="pink" class="${D.theme==="pink"?"on":""}">${t("pink")}</button></div></div>
+  <div class="card">
+   <button class="li" data-act="rem"><div class="grow"><div class="h" style="font-size:15px">${t("rem")}</div><div class="muted">${t("remS")}</div></div><span class="sw ${D.rem?"on":""}"></span></button>
+   <a class="li" href="https://wa.me/972502537201" target="_blank" rel="noopener"><span style="color:#25D366;width:24px">${IC.wa}</span><div class="grow h" style="font-size:15px">${t("support")}</div></a>
+   <button class="li"><div class="grow h" style="font-size:15px">${t("privacy")}</div></button>
+   <button class="li" data-act="reset"><div class="grow h" style="font-size:15px;color:var(--dim)">${t("reset")}</div></button>
+   <button class="li" data-act="logout"><div class="grow h" style="font-size:15px;color:var(--dim)">${t("logout")}</div></button>
+  </div></div>`+nav()}
+};
+function render(){apply();dev.innerHTML=`<div class="scr">${V[S.scr]()}</div>`}
+
+/* ---------- events ---------- */
+dev.addEventListener("click",e=>{
+  const el=e.target.closest("[data-go],[data-act],[data-lang],[data-filter],[data-tick],[data-theme-set]");if(!el)return;
+  if(el.dataset.go)return go(el.dataset.go);
+  if(el.dataset.lang){D.lang=el.dataset.lang;save();return render()}
+  if(el.dataset.themeSet){D.theme=el.dataset.themeSet;save();return render()}
+  if(el.dataset.filter){S.filter=el.dataset.filter;return render()}
+  if(el.dataset.tick!=null){const p=PROGS.find(x=>x.id===S.prog);const r=S.log[p.ex[S.ex]][+el.dataset.tick];r.d=!r.d;return render()}
+  const a=el.dataset.act;
+  if(a==="sendCode"){S.step=1;render();setTimeout(()=>dev.querySelector("#cd")?.focus(),50)}
+  else if(a==="login"){D.logged=true;save();S.step=0;go("home")}
+  else if(a==="openProg")go("program",{prog:el.dataset.id})
+  else if(a==="startW")go("workout",{ex:0,log:{}})
+  else if(a==="addSet"){const p=PROGS.find(x=>x.id===S.prog);S.log[p.ex[S.ex]].push({w:"",r:"",d:false});render()}
+  else if(a==="nextEx")go("workout",{ex:S.ex+1})
+  else if(a==="prevEx")go("workout",{ex:S.ex-1})
+  else if(a==="finish"){const all=Object.values(S.log).flat().filter(r=>r.d);if(!all.length)return toast(t("needSet"));
+    const vol=all.reduce((s,r)=>s+(parseFloat(r.w)||0)*(parseInt(r.r)||0),0);
+    D.history.push({type:"workout",prog:S.prog,date:todayStr(),sets:all.length,vol:Math.round(vol)});save();go("progress");toast(t("saved"))}
+  else if(a==="addFood"){const n=dev.querySelector("#fn").value.trim();if(!n)return;const v=k=>Math.max(0,parseFloat(dev.querySelector("#f"+k).value)||0);
+    D.food.push({date:todayStr(),n,p:v("p"),c:v("c"),f:v("f")});save();render()}
+  else if(a==="mom"){const m=S.mom;if(m.iv){clearInterval(m.iv);m.iv=null;return render()}if(m.left<=0)m.left=180;
+    m.iv=setInterval(()=>{m.left--;if(m.left<=0){clearInterval(m.iv);m.iv=null;m.left=180;D.history.push({type:"evening",date:todayStr(),sec:180});save();render();return toast(t("momDone"))}
+      const mt=dev.querySelector("#mt"),ph=dev.querySelector("#mph"),br=dev.querySelector(".breath");
+      if(mt){mt.textContent=Math.floor(m.left/60)+":"+String(m.left%60).padStart(2,"0");ph.textContent=Math.floor((180-m.left)/4)%2?t("exh"):t("inh");br.style.setProperty("--p",((180-m.left)/180*100)+"%")}},1000);render()}
+  else if(a==="rem"){if(D.rem){D.rem=false;save();return render()}
+    const s=sheet(`<h3>${t("remQ")}</h3><p class="muted" style="margin-bottom:16px">${t("remQS")}</p><button class="btn" id="y">${t("yes")}</button><button class="btn g" id="n" style="margin-top:8px">${t("no")}</button>`);
+    s.querySelector("#y").onclick=()=>{D.rem=true;save();s.remove();render()};s.querySelector("#n").onclick=()=>s.remove()}
+  else if(a==="reset"){const s=sheet(`<h3>${t("resetQ")}</h3><div style="height:12px"></div><button class="btn" id="y">${t("del")}</button><button class="btn g" id="n" style="margin-top:8px">${t("cancel")}</button>`);
+    s.querySelector("#y").onclick=()=>{const keep={lang:D.lang,theme:D.theme,logged:true};D=Object.assign(blank(),keep);save();s.remove();go("home")};s.querySelector("#n").onclick=()=>s.remove()}
+  else if(a==="logout"){D.logged=false;save();go("login",{step:0})}
+});
+dev.addEventListener("input",e=>{const el=e.target;
+  if(el.dataset.set!=null){const p=PROGS.find(x=>x.id===S.prog);S.log[p.ex[S.ex]][+el.dataset.set][el.dataset.f]=el.value}
+  if(el.dataset.goal){D.goals[el.dataset.goal]=el.value.replace(/[^\d.]/g,"");save()}
+});
+dev.addEventListener("change",e=>{if(e.target.dataset.goal)render()});
+render();
+</script>
+</body>
+</html>

@@ -1,0 +1,374 @@
+<!doctype html>
+<html lang="he" dir="rtl" data-theme="pink">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SOFIA — Editorial</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@400;700;900&family=Playfair+Display:ital,wght@0,500;0,800;1,500;1,800&family=Assistant:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root,[data-theme="pink"]{
+  --paper:#FDEFF5; --paper2:#F7B9D3; --ink:#1F1F1F; --soft:#5b4450;
+  --hot:#D84C8C; --deep:#7A1E3D; --on-deep:#FDEFF5; --rule:rgba(31,31,31,.18);
+}
+[data-theme="lime"]{
+  --paper:#F5F5F3; --paper2:#D9D9D6; --ink:#111111; --soft:#4a4a48;
+  --hot:#7BAF2E; --deep:#111111; --on-deep:#CFFF4D; --rule:rgba(17,17,17,.18);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--paper);color:var(--ink);font-family:Assistant,system-ui,sans-serif;overflow-x:hidden;transition:background .5s,color .5s}
+a{color:inherit;text-decoration:none}
+button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+.serif{font-family:"Playfair Display","Frank Ruhl Libre",Georgia,serif}
+.pad{padding-inline:16px}
+@media(min-width:760px){.pad{padding-inline:40px}}
+
+/* top bar */
+.bar{position:fixed;inset:0 0 auto 0;z-index:30;display:flex;align-items:center;gap:10px;height:60px;color:var(--ink);background:color-mix(in srgb,var(--paper) 82%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--rule)}
+.bar .mark{color:var(--deep)}
+.bar .mark{font-family:"Playfair Display",serif;font-style:italic;font-weight:800;font-size:24px;letter-spacing:.02em;direction:ltr}
+.bar .sp{flex:1}
+.bar button{font-size:13px;font-weight:600;letter-spacing:.08em;padding:6px 8px;opacity:.55}
+.bar button.on{opacity:1;text-decoration:underline;text-underline-offset:5px}
+.bar .div{width:1px;height:16px;background:currentColor;opacity:.4}
+
+/* hero: full-bleed video */
+.hero{position:relative;height:100svh;min-height:560px;overflow:hidden;background:#000;color:#fff}
+.hero video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.75}
+@media(min-width:900px){
+  .hero{background:var(--deep)}
+  .hero video{top:76px;bottom:auto;left:auto;right:6vw;height:calc(100% - 146px);width:calc((100svh - 146px) * 9 / 16);max-width:44vw;opacity:1;object-fit:cover;box-shadow:0 30px 80px rgba(0,0,0,.45)}
+  [dir="rtl"] .hero video{right:auto;left:6vw}
+  .hero::after{background:linear-gradient(to top,rgba(0,0,0,.45),transparent 50%)!important}
+  .hero .in{z-index:2}
+}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.75),transparent 55%)}
+.hero .in{position:absolute;inset:auto 0 0 0;z-index:1;padding-bottom:40px}
+.issue{display:flex;justify-content:space-between;font-size:12px;letter-spacing:.2em;text-transform:uppercase;border-top:1px solid rgba(255,255,255,.4);padding-top:12px;margin-top:22px;gap:12px}
+.mega{font-family:"Playfair Display","Frank Ruhl Libre",serif;font-weight:800;font-size:clamp(70px,19vw,260px);line-height:.82;letter-spacing:-.03em;direction:ltr;text-align:left}
+.mega i{font-weight:500;color:var(--paper2)}
+.hero p.dek{font-family:"Frank Ruhl Libre","Playfair Display",serif;font-size:clamp(20px,2.6vw,30px);max-width:24ch;margin-top:14px;line-height:1.25}
+.snd{position:absolute;top:80px;inset-inline-start:16px;z-index:2;border:1px solid rgba(255,255,255,.5);border-radius:999px;padding:8px 14px;font-size:13px;color:#fff;background:rgba(0,0,0,.25);backdrop-filter:blur(4px)}
+@media(min-width:760px){.snd{inset-inline-start:40px}}
+
+/* ticker */
+.tick{background:var(--deep);color:var(--on-deep);overflow:hidden;white-space:nowrap;padding:14px 0;font-family:"Playfair Display","Frank Ruhl Libre",serif;font-style:italic;font-size:clamp(20px,3vw,30px)}
+.tick div{display:inline-block;animation:tk 30s linear infinite}
+.tick span{margin:0 26px}
+.tick b{font-style:normal;color:var(--hot)}
+[data-theme="lime"] .tick b{color:#CFFF4D}
+@keyframes tk{to{transform:translateX(-50%)}}
+[dir="rtl"] .tick div{animation-name:tkr}
+@keyframes tkr{to{transform:translateX(50%)}}
+
+/* chapter headers */
+.chap{display:grid;grid-template-columns:auto 1fr;gap:18px;align-items:baseline;border-bottom:2px solid var(--ink);padding:70px 0 14px}
+.chap .no{font-family:"Playfair Display",serif;font-style:italic;font-size:clamp(46px,8vw,96px);line-height:.8;color:var(--hot);direction:ltr}
+.chap h2{font-family:"Frank Ruhl Libre","Playfair Display",serif;font-weight:900;font-size:clamp(34px,6vw,72px);line-height:.95;letter-spacing:-.01em}
+.kick{font-size:12px;letter-spacing:.22em;text-transform:uppercase;font-weight:800;color:var(--soft)}
+
+/* manifesto */
+.mani{display:grid;gap:30px;padding:40px 0 20px}
+@media(min-width:900px){.mani{grid-template-columns:1fr 1fr;gap:60px}}
+.mani p.big{font-family:"Frank Ruhl Libre","Playfair Display",serif;font-size:clamp(26px,3.6vw,46px);line-height:1.15}
+.mani p.big em{font-style:italic;color:var(--hot)}
+.mani .cols{columns:2 220px;column-gap:28px;font-size:17px;line-height:1.7;color:var(--soft)}
+.mani .cols p{margin-bottom:14px;break-inside:avoid}
+.dropcap::first-letter{font-family:"Playfair Display","Frank Ruhl Libre",serif;float:inline-start;font-size:4.2em;line-height:.8;margin-inline-end:10px;color:var(--deep);font-weight:800}
+
+/* split photo */
+.split{display:grid;gap:0;margin-top:40px}
+@media(min-width:900px){.split{grid-template-columns:1fr 1fr;min-height:90vh}}
+.split figure{position:relative;min-height:70vh;overflow:hidden;background:var(--paper2)}
+.split figure img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 12%;transition:transform 1.2s}
+.split figure:hover img{transform:scale(1.03)}
+figcaption{position:absolute;bottom:14px;inset-inline-start:16px;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#fff;background:rgba(0,0,0,.35);padding:5px 10px}
+.split .txt{background:var(--deep);color:var(--on-deep);padding:clamp(30px,6vw,80px);display:flex;flex-direction:column;justify-content:center;gap:22px}
+.split .txt h3{font-family:"Playfair Display","Frank Ruhl Libre",serif;font-weight:800;font-size:clamp(40px,6vw,84px);line-height:.95}
+.split .txt h3 i{font-weight:500}
+.split .txt p{font-size:18px;max-width:38ch;opacity:.9;line-height:1.6}
+.line-btn{align-self:flex-start;border-bottom:2px solid currentColor;padding:6px 0;font-weight:800;letter-spacing:.12em;text-transform:uppercase;font-size:14px}
+
+/* program index (table) */
+.idx{margin-top:10px}
+.idx a{display:grid;grid-template-columns:52px 1fr auto;gap:14px;align-items:center;padding:22px 0;border-bottom:1px solid var(--rule);position:relative;transition:padding .3s}
+.idx a:hover{padding-inline-start:14px}
+.idx .n{font-family:"Playfair Display",serif;font-style:italic;font-size:22px;color:var(--hot);direction:ltr}
+.idx .t{font-family:"Frank Ruhl Libre","Playfair Display",serif;font-weight:700;font-size:clamp(24px,3.6vw,44px);line-height:1.05}
+.idx .m{font-size:13px;color:var(--soft);display:block;font-family:Assistant,sans-serif;font-weight:600;margin-top:6px;letter-spacing:.04em}
+.idx .ar{font-size:26px;transition:transform .3s}
+.idx a:hover .ar{transform:translateX(-8px)}
+[dir="ltr"] .idx a:hover .ar{transform:translateX(8px)}
+.idx .peek{position:fixed;width:200px;aspect-ratio:3/4;object-fit:cover;pointer-events:none;opacity:0;transition:opacity .25s;z-index:20;border-radius:4px;box-shadow:0 20px 50px rgba(0,0,0,.3)}
+
+/* film strip (horizontal scroll videos) */
+.strip{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:30px 16px 20px;margin-inline:-16px}
+@media(min-width:760px){.strip{margin-inline:-40px;padding-inline:40px}}
+.strip::-webkit-scrollbar{height:6px}.strip::-webkit-scrollbar-thumb{background:var(--hot)}
+.reel{flex:0 0 min(78vw,330px);scroll-snap-align:start}
+.reel .v{position:relative;aspect-ratio:9/16;background:#000;overflow:hidden}
+.reel video{width:100%;height:100%;object-fit:cover;display:block}
+.reel .tag{position:absolute;top:10px;inset-inline-start:10px;background:var(--paper);color:var(--ink);font-size:11px;font-weight:800;letter-spacing:.14em;padding:4px 8px;text-transform:uppercase}
+.reel .pl{position:absolute;inset:0;display:grid;place-items:center}
+.reel .pl span{width:70px;height:70px;border-radius:50%;border:2px solid #fff;display:grid;place-items:center;color:#fff;backdrop-filter:blur(4px);background:rgba(0,0,0,.2)}
+.reel.on .pl,.reel.on .tag{display:none}
+.reel h4{font-family:"Frank Ruhl Libre","Playfair Display",serif;font-size:21px;margin-top:12px}
+.reel small{color:var(--soft);font-size:13px;display:block;margin-top:2px}
+.disc{font-size:13px;color:var(--soft);border-inline-start:3px solid var(--hot);padding-inline-start:12px;margin-top:6px}
+
+/* two ways */
+.ways{display:grid;gap:0;margin-top:30px;border:2px solid var(--ink)}
+@media(min-width:820px){.ways{grid-template-columns:1fr 1fr}}
+.way{padding:34px 28px}
+.way+.way{border-top:2px solid var(--ink)}
+@media(min-width:820px){.way+.way{border-top:0;border-inline-start:2px solid var(--ink)}}
+.way h3{font-family:"Playfair Display","Frank Ruhl Libre",serif;font-weight:800;font-size:clamp(30px,4vw,48px);line-height:1}
+.way .pr{display:inline-block;margin:16px 0;font-size:13px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;background:var(--ink);color:var(--paper);padding:5px 10px}
+.way ul{list-style:none;font-size:17px;line-height:1.9}
+.way li::before{content:"— ";color:var(--hot);font-weight:800}
+.way.inv{background:var(--hot);color:#fff}
+[data-theme="lime"] .way.inv{background:#CFFF4D;color:#111}
+.way.inv li::before{color:inherit}
+
+/* app band */
+.appband{display:grid;gap:30px;align-items:center;padding:60px 0}
+@media(min-width:900px){.appband{grid-template-columns:1fr 1fr}}
+.appband h3{font-family:"Frank Ruhl Libre","Playfair Display",serif;font-size:clamp(36px,5vw,64px);font-weight:900;line-height:1}
+.appband p{font-size:18px;color:var(--soft);margin:14px 0 22px;max-width:40ch}
+.cta{display:inline-flex;align-items:center;gap:10px;background:var(--ink);color:var(--paper);padding:16px 28px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;font-size:14px;border-radius:999px}
+.cta:hover{background:var(--hot)}
+.feats{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--rule)}
+.feats div{padding:18px 4px;border-bottom:1px solid var(--rule)}
+.feats div:nth-child(odd){border-inline-end:1px solid var(--rule);padding-inline-end:14px}
+.feats div:nth-child(even){padding-inline-start:14px}
+.feats b{font-family:"Playfair Display","Frank Ruhl Libre",serif;font-size:20px;display:block}
+.feats span{font-size:14px;color:var(--soft)}
+
+/* quote-free pull */
+.pull{background:var(--paper2);padding:80px 0;text-align:center}
+.pull .w{font-family:"Playfair Display","Frank Ruhl Libre",serif;font-size:clamp(34px,6vw,80px);line-height:1;font-weight:800}
+.pull .w i{font-weight:500;color:var(--deep)}
+.pull small{display:block;margin-top:18px;letter-spacing:.2em;text-transform:uppercase;font-size:12px;font-weight:800;color:var(--soft)}
+.pull .timer{margin:28px auto 0;width:150px;height:150px;border-radius:50%;border:2px solid var(--ink);display:grid;place-items:center;font-family:"Playfair Display",serif;font-size:34px;direction:ltr;position:relative;cursor:pointer}
+.pull .timer::before{content:"";position:absolute;inset:14px;border-radius:50%;background:var(--hot);opacity:.25;animation:br 8s ease-in-out infinite}
+@keyframes br{0%,100%{transform:scale(.6)}50%{transform:scale(1)}}
+
+footer{background:var(--ink);color:var(--paper);padding:60px 0 30px}
+footer .mark{font-family:"Playfair Display",serif;font-style:italic;font-weight:800;font-size:clamp(60px,14vw,180px);line-height:.85;direction:ltr;text-align:left}
+footer .row{display:flex;flex-wrap:wrap;gap:14px 30px;justify-content:space-between;margin-top:30px;font-size:14px;opacity:.8;border-top:1px solid rgba(255,255,255,.2);padding-top:18px}
+footer a:hover{color:var(--hot)}
+.up{opacity:0;transform:translateY(30px);transition:opacity .9s,transform .9s}
+.up.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.up{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<div class="bar pad">
+  <span class="mark">Sofia.</span>
+  <span class="sp"></span>
+  <button data-l="he" class="on">עב</button><button data-l="ru">RU</button><button data-l="en">EN</button>
+  <span class="div"></span>
+  <button data-t="pink" class="on">ROSE</button><button data-t="lime">LIME</button>
+</div>
+
+<header class="hero">
+  <video id="heroV" src="video/hero.mp4" poster="img/poster-glutes.jpg" autoplay muted loop playsinline></video>
+  <button class="snd" id="snd" data-i="sound"></button>
+  <div class="in pad">
+    <div class="kick" style="color:#fff;opacity:.8" data-i="issueK"></div>
+    <h1 class="mega">Sofia<br><i>Kostina</i></h1>
+    <p class="dek" data-i="dek"></p>
+    <div class="issue"><span data-i="iss1"></span><span data-i="iss2"></span><span>HE · RU · EN</span></div>
+  </div>
+</header>
+
+<div class="tick" aria-hidden="true"><div id="tick"></div></div>
+
+<main class="pad">
+  <div class="chap up"><span class="no">01</span><div><div class="kick" data-i="c1k"></div><h2 data-i="c1"></h2></div></div>
+  <div class="mani">
+    <p class="big up" data-i="m1"></p>
+    <div class="cols up"><p class="dropcap" data-i="m2"></p><p data-i="m3"></p></div>
+  </div>
+</main>
+
+<section class="split">
+  <figure><img src="img/stage.jpg" alt="Sofia Kostina"><figcaption data-i="figStage"></figcaption></figure>
+  <div class="txt">
+    <div class="kick" style="color:inherit;opacity:.7" data-i="splitK"></div>
+    <h3 class="serif" data-i="splitH"></h3>
+    <p data-i="splitP"></p>
+    <a href="#programs" class="line-btn" data-i="splitBtn"></a>
+  </div>
+</section>
+
+<main class="pad">
+  <div class="chap up" id="programs"><span class="no">02</span><div><div class="kick" data-i="c2k"></div><h2 data-i="c2"></h2></div></div>
+  <div class="idx">
+    <a href="#ways" class="up" data-img="img/home-1.webp"><span class="n">i.</span><span><span class="t" data-i="p1"></span><span class="m" data-i="p1m"></span></span><span class="ar">←</span></a>
+    <a href="#ways" class="up" data-img="img/home-2.webp"><span class="n">ii.</span><span><span class="t" data-i="p2"></span><span class="m" data-i="p2m"></span></span><span class="ar">←</span></a>
+    <a href="#ways" class="up" data-img="img/poster-glutes.jpg"><span class="n">iii.</span><span><span class="t" data-i="p3"></span><span class="m" data-i="p3m"></span></span><span class="ar">←</span></a>
+    <a href="#ways" class="up" data-img="img/poster-upper.jpg"><span class="n">iv.</span><span><span class="t" data-i="p4"></span><span class="m" data-i="p4m"></span></span><span class="ar">←</span></a>
+    <img class="peek" id="peek" alt="">
+  </div>
+
+  <div class="chap up"><span class="no">03</span><div><div class="kick" data-i="c3k"></div><h2 data-i="c3"></h2></div></div>
+  <div class="strip">
+    <div class="reel"><div class="v"><video src="video/upper.mp4" poster="img/poster-upper.jpg" playsinline preload="metadata"></video><span class="tag">0:34</span><button class="pl" aria-label="play"><span>▶</span></button></div><h4 data-i="v1"></h4><small data-i="v1s"></small></div>
+    <div class="reel"><div class="v"><video src="video/glutes.mp4" poster="img/poster-glutes.jpg" playsinline preload="metadata"></video><span class="tag">0:25</span><button class="pl" aria-label="play"><span>▶</span></button></div><h4 data-i="v2"></h4><small data-i="v2s"></small></div>
+    <div class="reel"><div class="v"><video src="video/squat.mp4" poster="img/poster-squat.jpg" playsinline preload="metadata" muted></video><span class="tag">0:10</span><button class="pl" aria-label="play"><span>▶</span></button></div><h4 data-i="v3"></h4><small data-i="v3s"></small></div>
+  </div>
+  <p class="disc" data-i="disc"></p>
+
+  <div class="chap up" id="ways"><span class="no">04</span><div><div class="kick" data-i="c4k"></div><h2 data-i="c4"></h2></div></div>
+  <div class="ways up">
+    <div class="way"><h3 data-i="w1"></h3><span class="pr" data-i="tbd"></span><ul><li data-i="w1a"></li><li data-i="w1b"></li><li data-i="w1c"></li></ul></div>
+    <div class="way inv"><h3 data-i="w2"></h3><span class="pr" data-i="tbd"></span><ul><li data-i="w2a"></li><li data-i="w2b"></li><li data-i="w2c"></li></ul></div>
+  </div>
+
+  <div class="chap up"><span class="no">05</span><div><div class="kick" data-i="c5k"></div><h2 data-i="c5"></h2></div></div>
+  <div class="appband">
+    <div class="up">
+      <h3 data-i="appH"></h3>
+      <p data-i="appP"></p>
+      <a class="cta" href="app.html" data-i="appBtn"></a>
+    </div>
+    <div class="feats up">
+      <div><b data-i="f1"></b><span data-i="f1d"></span></div>
+      <div><b data-i="f2"></b><span data-i="f2d"></span></div>
+      <div><b data-i="f3"></b><span data-i="f3d"></span></div>
+      <div><b data-i="f4"></b><span data-i="f4d"></span></div>
+    </div>
+  </div>
+</main>
+
+<section class="pull">
+  <div class="pad">
+    <div class="w" data-i="momH"></div>
+    <small data-i="momS"></small>
+    <div class="timer" id="tm" title="start">3:00</div>
+  </div>
+</section>
+
+<section class="split">
+  <div class="txt" style="background:var(--ink);color:var(--paper)">
+    <div class="kick" style="color:inherit;opacity:.7">06</div>
+    <h3 data-i="endH"></h3>
+    <p data-i="endP"></p>
+    <a href="https://wa.me/972502537201" target="_blank" rel="noopener" class="line-btn" data-i="wa"></a>
+  </div>
+  <figure><img src="img/style.webp" alt="" style="object-position:50% 25%"></figure>
+</section>
+
+<footer>
+  <div class="pad">
+    <div class="mark">Sofia.</div>
+    <div class="row"><span data-i="foot"></span><span><a href="https://wa.me/972502537201" target="_blank" rel="noopener" data-i="support"></a> · <a href="#" data-i="privacy"></a> · <a href="index.html" data-i="other"></a></span></div>
+  </div>
+</footer>
+
+<script>
+const T={
+he:{sound:"🔈 להפעיל קול",soundOff:"🔇 להשתיק",issueK:"פלטפורמת אימונים דיגיטלית לנשים",dek:"תוכניות אימון לבית ולחדר הכושר, בהדגמה של סופיה עצמה.",iss1:"גיליון 01",iss2:"הדגמה פרטית",
+tick:["בית","חדר כושר","<b>ישבן</b>","כתפיים","מתחילות","<b>מתקדמות</b>","תזונה","רגע בשבילך"],
+c1k:"פתיחה",c1:"בלי תחפושות.<br>רק את.",
+m1:"אימון שנראה כמו <em>החיים שלך</em> — בסלון, בחדר הכושר, באמצע שבוע עמוס.",
+m2:"כאן לא סופרים קלוריות כדי להרגיש אשמה ולא משווים גוף לגוף. יש תוכנית, יש הדגמה, ויש מקום לרשום כל סט, משקל וחזרה.",
+m3:"הפלטפורמה בנויה סביב התוכן המקורי של סופיה: הדגמות תרגילים, תוכניות למתחילות ולמתקדמות, ויומן תזונה שמבוסס על המדריך והמתכונים שלה — שעדיין בהכנה.",
+figStage:"צילום במה מקורי",splitK:"הבמה",splitH:"<i>הבמה</i> שלה.<br>הקצב שלך.",splitP:"תוכניות לבית ולחדר הכושר, עם דגשים כמו ישבן וכתפיים. בוחרות מסלול ומתחילות.",splitBtn:"לתוכניות",
+c2k:"תוכן העניינים",c2:"התוכניות",
+p1:"מתחילות בבית",p1m:"בית · מתחילות · ציוד מינימלי",p2:"מתקדמות בבית",p2m:"בית · מתקדמות · יותר עומס",p3:"ישבן",p3m:"בית וחדר כושר · דגש ישבן",p4:"כתפיים ופלג עליון",p4m:"חדר כושר · מתקדמות · דגש כתפיים",
+c3k:"וידאו",c3:"סופיה מדגימה",
+v1:"פלג גוף עליון",v1s:"0:34 · עם קול מקורי",v2:"ישבן עם גומייה וכיסא",v2s:"0:25 · עם קול מקורי",v3:"סקוואט עם הרמת ידיים",v3s:"0:10 · ללא קול",
+disc:"אלה קטעי הדגמה ולא אימונים מלאים. צפייה בהם אינה נחשבת השלמת אימון.",
+c4k:"הצטרפות",c4:"שתי דרכים",tbd:"מחיר בהחלטה",
+w1:"תוכנית בודדת",w1a:"נפתחת מיד, במלואה",w1b:"הדגמות של סופיה",w1c:"מעקב סטים, משקלים וחזרות",
+w2:"מנוי חודשי",w2a:"מסלול מדורג שנפתח שלב אחר שלב",w2b:"יומן תזונה ומחשבון מנות",w2c:"הצעת תוכנית המשך",
+c5k:"האפליקציה",c5:"בכיס",appH:"Android ו-iPhone.<br>עברית, רוסית, אנגלית.",appP:"כניסה עם מספר טלפון וקוד SMS, יומן כוח, יומן תזונה ותזכורות רק בהסכמה.",appBtn:"לאפליקציית ההדגמה ←",
+f1:"יומן כוח",f1d:"סט, משקל, חזרות",f2:"יומן תזונה",f2d:"חלבון, פחמימות, שומן",f3:"תזכורות",f3d:"רק אם ביקשת",f4:"WhatsApp",f4d:"תמיכה טכנית",
+momH:"רגע <i>בשבילך</i>",momS:"שלוש דקות של תנועה ונשימה, בקצב שלך.",
+endH:"מוכנה?",endP:"שאלה טכנית או התלבטות לגבי מסלול — כתבי לנו.",wa:"WhatsApp ←",
+foot:"הדגמה פרטית · ללא חיוב · ללא מנוי פעיל",support:"תמיכה טכנית",privacy:"מדיניות פרטיות",other:"לגרסה הראשונה"},
+ru:{sound:"🔈 Включить звук",soundOff:"🔇 Выключить",issueK:"Цифровая платформа тренировок для женщин",dek:"Программы для дома и зала — с демонстрациями самой Софии.",iss1:"Выпуск 01",iss2:"Частное демо",
+tick:["Дом","Зал","<b>Ягодицы</b>","Плечи","Новичкам","<b>Продвинутым</b>","Питание","Момент для себя"],
+c1k:"Вступление",c1:"Без масок.<br>Только ты.",
+m1:"Тренировка, похожая на <em>твою жизнь</em> — в гостиной, в зале, посреди загруженной недели.",
+m2:"Здесь не считают калории ради чувства вины и не сравнивают тела. Есть программа, есть демонстрация и место, чтобы записать каждый подход, вес и повтор.",
+m3:"Платформа построена вокруг оригинального контента Софии: демонстрации упражнений, программы для новичков и продвинутых и дневник питания на основе её гида и рецептов — они ещё готовятся.",
+figStage:"Оригинальное фото со сцены",splitK:"Сцена",splitH:"<i>Её</i> сцена.<br>Твой ритм.",splitP:"Программы для дома и зала с акцентами на ягодицы и плечи. Выбирай путь и начинай.",splitBtn:"К программам",
+c2k:"Содержание",c2:"Программы",
+p1:"Новичкам дома",p1m:"Дом · новичкам · минимум инвентаря",p2:"Продвинутым дома",p2m:"Дом · продвинутым · больше нагрузки",p3:"Ягодицы",p3m:"Дом и зал · акцент на ягодицы",p4:"Плечи и верх",p4m:"Зал · продвинутым · акцент на плечи",
+c3k:"Видео",c3:"София показывает",
+v1:"Верх тела",v1s:"0:34 · оригинальный звук",v2:"Ягодицы с резинкой и стулом",v2s:"0:25 · оригинальный звук",v3:"Присед с подъёмом рук",v3s:"0:10 · без звука",
+disc:"Это демо-фрагменты, а не полные тренировки. Просмотр не засчитывается как выполнение.",
+c4k:"Как присоединиться",c4:"Два пути",tbd:"Цена обсуждается",
+w1:"Отдельная программа",w1a:"Открывается сразу и полностью",w1b:"Демонстрации Софии",w1c:"Учёт подходов, веса и повторов",
+w2:"Подписка на месяц",w2a:"Поэтапное открытие",w2b:"Дневник питания и калькулятор порций",w2c:"Предложение следующей программы",
+c5k:"Приложение",c5:"В кармане",appH:"Android и iPhone.<br>Иврит, русский, английский.",appP:"Вход по номеру и SMS-коду, дневник силы, дневник питания и напоминания только с согласия.",appBtn:"Демо-приложение →",
+f1:"Дневник силы",f1d:"подход, вес, повторы",f2:"Дневник питания",f2d:"белки, углеводы, жиры",f3:"Напоминания",f3d:"только по желанию",f4:"WhatsApp",f4d:"техподдержка",
+momH:"Момент <i>для себя</i>",momS:"Три минуты движения и дыхания в твоём темпе.",
+endH:"Готова?",endP:"Технический вопрос или сомнения в выборе — напиши нам.",wa:"WhatsApp →",
+foot:"Частное демо · без оплаты · без активной подписки",support:"Техподдержка",privacy:"Политика конфиденциальности",other:"Первая версия"},
+en:{sound:"🔈 Sound on",soundOff:"🔇 Mute",issueK:"A digital training platform for women",dek:"Home and gym training programs, demonstrated by Sofia herself.",iss1:"Issue 01",iss2:"Private demo",
+tick:["Home","Gym","<b>Glutes</b>","Shoulders","Beginner","<b>Advanced</b>","Nutrition","A moment for you"],
+c1k:"Opening",c1:"No costumes.<br>Just you.",
+m1:"Training that looks like <em>your life</em> — in the living room, at the gym, in the middle of a busy week.",
+m2:"No counting calories to feel guilty, no comparing bodies. There's a program, there's a demo, and there's a place to log every set, weight and rep.",
+m3:"The platform is built around Sofia's original content: exercise demos, beginner and advanced programs, and a nutrition log based on her guide and recipes — still in preparation.",
+figStage:"Original stage photo",splitK:"The stage",splitH:"<i>Her</i> stage.<br>Your pace.",splitP:"Home and gym programs, with focus options like glutes and shoulders. Pick a path and start.",splitBtn:"See programs",
+c2k:"Contents",c2:"The programs",
+p1:"Home · Beginner",p1m:"Home · beginner · minimal gear",p2:"Home · Advanced",p2m:"Home · advanced · more load",p3:"Glutes",p3m:"Home & gym · glute focus",p4:"Shoulders & upper body",p4m:"Gym · advanced · shoulder focus",
+c3k:"Video",c3:"Sofia shows you",
+v1:"Upper body",v1s:"0:34 · original audio",v2:"Glutes with band and chair",v2s:"0:25 · original audio",v3:"Squat with arm raise",v3s:"0:10 · no audio",
+disc:"These are demo clips, not full workouts. Watching them doesn't count as a completed session.",
+c4k:"Joining",c4:"Two ways in",tbd:"Price TBD",
+w1:"Single program",w1a:"Unlocks instantly, in full",w1b:"Demos by Sofia",w1c:"Track sets, weights and reps",
+w2:"Monthly membership",w2a:"A staged path, step by step",w2b:"Nutrition log and portion calculator",w2c:"A follow-up program offer",
+c5k:"The app",c5:"In your pocket",appH:"Android and iPhone.<br>Hebrew, Russian, English.",appP:"Phone-number + SMS-code login, a strength log, a nutrition log, and reminders only if you opt in.",appBtn:"Open the demo app →",
+f1:"Strength log",f1d:"set, weight, reps",f2:"Nutrition log",f2d:"protein, carbs, fat",f3:"Reminders",f3d:"only if you ask",f4:"WhatsApp",f4d:"tech support",
+momH:"A moment <i>for you</i>",momS:"Three minutes of movement and breath, at your own pace.",
+endH:"Ready?",endP:"A tech question or not sure which path — message us.",wa:"WhatsApp →",
+foot:"Private demo · no charges · no active membership",support:"Tech support",privacy:"Privacy policy",other:"Version one"}
+};
+let lang="he";
+const heroV=document.getElementById("heroV");
+function setLang(l){
+  lang=l;const d=T[l];document.documentElement.lang=l;document.documentElement.dir=l==="he"?"rtl":"ltr";
+  document.querySelectorAll("[data-i]").forEach(e=>{const v=d[e.dataset.i];if(v!=null)e.innerHTML=v});
+  const t=d.tick.map(s=>`<span>${s}</span><span>✶</span>`).join("");document.getElementById("tick").innerHTML=t+t;
+  document.querySelectorAll(".idx .ar").forEach(a=>a.textContent=l==="he"?"←":"→");
+  document.getElementById("snd").textContent=heroV.muted?d.sound:d.soundOff;
+  document.querySelectorAll(".bar [data-l]").forEach(b=>b.classList.toggle("on",b.dataset.l===l));
+  try{localStorage.setItem("sofia2-lang",l)}catch(e){}
+}
+function setTheme(t){document.documentElement.dataset.theme=t;document.querySelectorAll(".bar [data-t]").forEach(b=>b.classList.toggle("on",b.dataset.t===t));try{localStorage.setItem("sofia2-theme",t)}catch(e){}}
+document.querySelector(".bar").onclick=e=>{const b=e.target.closest("button");if(!b)return;if(b.dataset.l)setLang(b.dataset.l);if(b.dataset.t)setTheme(b.dataset.t)};
+document.getElementById("snd").onclick=()=>{heroV.muted=!heroV.muted;heroV.play();setLang(lang)};
+
+// reels
+document.querySelectorAll(".reel").forEach(r=>{const v=r.querySelector("video");
+  r.querySelector(".pl").onclick=()=>{document.querySelectorAll(".reel video").forEach(o=>{if(o!==v)o.pause()});heroV.muted=true;setLang(lang);r.classList.add("on");v.controls=true;v.play()};
+  v.addEventListener("play",()=>document.querySelectorAll(".reel video").forEach(o=>{if(o!==v)o.pause()}));});
+
+// hover peek on program index (desktop)
+const peek=document.getElementById("peek");
+document.querySelectorAll(".idx a").forEach(a=>{
+  a.addEventListener("mouseenter",()=>{peek.src=a.dataset.img;peek.style.opacity=1});
+  a.addEventListener("mouseleave",()=>peek.style.opacity=0);
+  a.addEventListener("mousemove",e=>{peek.style.left=(e.clientX+24)+"px";peek.style.top=(e.clientY-120)+"px"});
+});
+
+// 3-minute moment
+let left=180,iv=null;const tm=document.getElementById("tm");
+const fmt=()=>tm.textContent=Math.floor(left/60)+":"+String(left%60).padStart(2,"0");
+tm.onclick=()=>{if(iv){clearInterval(iv);iv=null;return}if(left<=0)left=180;iv=setInterval(()=>{left--;fmt();if(left<=0){clearInterval(iv);iv=null}},1000)};
+
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{threshold:.1});
+document.querySelectorAll(".up").forEach(e=>io.observe(e));
+let sl="he",st="pink";try{sl=localStorage.getItem("sofia2-lang")||"he";st=localStorage.getItem("sofia2-theme")||"pink"}catch(e){}
+setTheme(st);setLang(T[sl]?sl:"he");
+</script>
+</body>
+</html>
