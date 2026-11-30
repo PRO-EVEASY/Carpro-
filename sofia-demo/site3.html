@@ -1,0 +1,361 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sofia Club</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=Secular+One&family=Assistant:wght@400;600;800&family=Golos+Text:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: a training club's poster wall
+   IDEA a gym club noticeboard: photo stickers, taped prints, membership passes
+   PICTURE a collage of Sofia's real photos as taped stickers + full photo wall
+   COLOUR cobalt ground, white, sky support, tangerine accent, deep ink
+   TYPE Oswald / Secular One condensed display + Assistant / Golos Text body
+   LAYOUT laptop: headline start side, collage end side; phone: headline then collage */
+:root{color-scheme:light;--co:#2233FF;--co2:#1724C9;--sky:#C9D6FF;--tan:#FF6A1F;--ink:#0A0B2E;--wh:#FFFFFF;--line:rgba(255,255,255,.25)}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+html{scroll-behavior:smooth}
+body{background:var(--co);color:var(--wh);font:17px/1.55 Assistant,"Golos Text",system-ui,sans-serif;overflow-x:clip}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+.d{font-family:Oswald,"Secular One",Impact,sans-serif;font-weight:700;text-transform:uppercase;letter-spacing:-.01em;line-height:.95}
+.w{max-width:1240px;margin:0 auto;padding-left:max(4vw,16px);padding-right:max(4vw,16px)}
+.band{padding-block:clamp(48px,7vw,100px)}
+
+/* top */
+.top{position:sticky;top:0;z-index:20;background:var(--co);border-bottom:2px solid var(--wh)}
+.top .w{display:flex;align-items:center;gap:14px;height:60px}
+.brand{font-family:Oswald,sans-serif;font-weight:700;font-size:24px;letter-spacing:.02em;direction:ltr}
+.brand b{color:var(--tan)}
+.links{display:none;gap:22px;font-weight:600;margin-inline-start:20px}
+.links a:hover{color:var(--tan)}
+@media(min-width:900px){.links{display:flex}}
+.sp{flex:1}
+.lang{display:flex;border:2px solid var(--wh);border-radius:999px;overflow:hidden;direction:ltr}
+.lang button{padding:5px 11px;font-weight:800;font-size:13px}
+.lang button.on{background:var(--wh);color:var(--co)}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:14px 24px;border-radius:999px;background:var(--tan);color:var(--ink);font-weight:800;font-size:16px;border:2px solid var(--ink);box-shadow:4px 4px 0 var(--ink);transition:transform .15s,box-shadow .15s}
+.btn:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--ink)}
+.btn.wh{background:var(--wh)}
+.btn.sm{padding:9px 16px;font-size:14px}
+.hsm{display:none}
+@media(min-width:560px){.hsm{display:inline-flex}}
+
+/* hero */
+.hero .w{display:grid;gap:30px;align-items:center;padding-block:40px 70px}
+@media(min-width:900px){.hero .w{grid-template-columns:1fr 1fr;padding-block:60px 90px}}
+.chip{display:inline-block;background:var(--wh);color:var(--co);font-weight:800;font-size:14px;padding:6px 14px;border-radius:999px;transform:rotate(-2deg)}
+.hero h1{font-size:clamp(60px,11vw,118px);margin:18px 0 10px;line-height:1.02}
+.hero h1 .o{color:var(--tan);display:block}
+.hero .sub{font-size:clamp(20px,2.2vw,26px);font-weight:600;max-width:26ch;margin-bottom:26px}
+.hero .ctas{display:flex;flex-wrap:wrap;gap:12px}
+.facts{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px}
+.facts span{border:2px solid var(--wh);border-radius:999px;padding:5px 12px;font-size:14px;font-weight:600}
+
+.collage{position:relative;height:clamp(440px,60vw,600px)}
+.stk{position:absolute;background:var(--wh);padding:8px 8px 34px;box-shadow:0 18px 40px rgba(10,11,46,.35);transition:transform .3s}
+.stk img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 15%}
+.stk:hover{transform:rotate(0) scale(1.03)!important;z-index:5}
+.stk figcaption{position:absolute;bottom:8px;inset-inline:10px;color:var(--ink);font-weight:800;font-size:13px}
+.tape{position:absolute;top:-12px;left:50%;width:90px;height:26px;background:rgba(255,106,31,.85);transform:translateX(-50%) rotate(-4deg)}
+.s1{width:58%;height:84%;top:4%;inset-inline-start:20%;transform:rotate(3deg);z-index:2}
+.s2{width:38%;height:50%;bottom:0;inset-inline-start:0;transform:rotate(-7deg);z-index:3}
+.s3{width:36%;height:46%;top:0;inset-inline-end:0;transform:rotate(8deg);z-index:1}
+.badge{position:absolute;width:128px;height:128px;bottom:6%;inset-inline-end:2%;z-index:4;background:var(--tan);border-radius:50%;display:grid;place-items:center;color:var(--ink);border:2px solid var(--ink)}
+.badge svg{position:absolute;inset:0;width:100%;height:100%;animation:spin 18s linear infinite}
+.badge b{font-family:Oswald,sans-serif;font-size:30px;direction:ltr}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* marquee */
+.marq{background:var(--tan);color:var(--ink);border-block:2px solid var(--ink);overflow:hidden;white-space:nowrap;padding:12px 0}
+.marq div{display:inline-block;animation:mq 26s linear infinite;font-size:clamp(24px,3.4vw,38px)}
+.marq span{margin:0 18px}
+@keyframes mq{to{transform:translateX(-50%)}}
+[dir=rtl] .marq div{animation-name:mqr}
+@keyframes mqr{to{transform:translateX(50%)}}
+
+/* section heads */
+.sh{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:16px;margin-bottom:34px}
+.sh h2{font-size:clamp(44px,7vw,96px)}
+.sh h2 .o{color:var(--tan)}
+.sh p{max-width:40ch;font-size:18px}
+
+/* photo wall */
+.wall{background:var(--wh);color:var(--ink)}
+.wall .sh h2 .o{color:var(--co)}
+.grid{columns:2;column-gap:14px}
+@media(min-width:700px){.grid{columns:3}}
+@media(min-width:1050px){.grid{columns:4}}
+.ph{break-inside:avoid;margin-bottom:14px;position:relative;display:block;width:100%;border-radius:16px;overflow:hidden;background:var(--sky);border:2px solid var(--ink)}
+.ph img{display:block;width:100%;height:auto;transition:transform .5s}
+.ph:hover img{transform:scale(1.04)}
+.ph span{position:absolute;bottom:10px;inset-inline-start:10px;background:var(--co);color:var(--wh);font-weight:800;font-size:13px;padding:4px 10px;border-radius:999px}
+.ph.t span{background:var(--tan);color:var(--ink)}
+.note{font-size:14px;opacity:.75;margin-top:6px}
+
+/* passes (programs) */
+.passes{display:grid;gap:18px}
+@media(min-width:800px){.passes{grid-template-columns:1fr 1fr}}
+.pass{display:grid;grid-template-columns:110px 1fr;background:var(--wh);color:var(--ink);border-radius:20px;overflow:hidden;border:2px solid var(--ink);box-shadow:6px 6px 0 var(--ink);position:relative}
+.pass img{width:110px;height:100%;min-height:190px;object-fit:cover;object-position:50% 15%;border-inline-end:2px dashed var(--ink)}
+.pass .b{padding:18px 20px;display:flex;flex-direction:column;gap:8px}
+.pass .no{font-family:Oswald,sans-serif;font-size:14px;color:var(--co);font-weight:700;direction:ltr;text-align:start}
+.pass h3{font-size:30px}
+.pass p{font-size:15px;opacity:.8;flex:1}
+.tags{display:flex;gap:6px;flex-wrap:wrap}
+.tag{font-size:12px;font-weight:800;padding:3px 10px;border-radius:999px;background:var(--sky);color:var(--co2)}
+.tag.o{background:var(--tan);color:var(--ink)}
+.pass .ft{display:flex;justify-content:space-between;font-size:13px;font-weight:800;border-top:2px solid var(--ink);padding-top:8px}
+
+/* videos */
+.vids{display:grid;gap:18px}
+@media(min-width:640px){.vids{grid-template-columns:1fr 1fr}}
+@media(min-width:1000px){.vids{grid-template-columns:repeat(3,1fr)}}
+.vid{background:var(--tan);border:2px solid var(--ink);border-radius:26px;padding:10px;box-shadow:6px 6px 0 var(--ink);color:var(--ink);max-width:420px;width:100%;margin:0 auto}
+.vbox{position:relative;aspect-ratio:9/16;border-radius:18px;overflow:hidden;background:#000}
+.vbox video{width:100%;height:100%;object-fit:cover;display:block}
+.vbox.on video{object-fit:contain}
+.pl{position:absolute;inset:0;display:grid;place-items:center}
+.pl i{width:76px;height:76px;border-radius:50%;background:var(--wh);border:2px solid var(--ink);display:grid;place-items:center;font-style:normal;font-size:26px;color:var(--co);padding-left:5px}
+.dur{position:absolute;top:10px;inset-inline-end:10px;background:var(--ink);color:var(--wh);font-weight:800;font-size:13px;padding:3px 10px;border-radius:999px;direction:ltr}
+.vbox.on .pl,.vbox.on .dur{display:none}
+.vid h3{font-size:22px;padding:12px 6px 2px}
+.vid small{display:block;padding:0 6px 6px;font-weight:600;font-size:14px}
+
+/* join */
+.join{display:grid;gap:18px}
+@media(min-width:800px){.join{grid-template-columns:1fr 1fr}}
+.card{border:2px solid var(--wh);border-radius:24px;padding:30px}
+.card.f{background:var(--wh);color:var(--ink);border-color:var(--ink);box-shadow:6px 6px 0 var(--ink)}
+.card h3{font-size:clamp(34px,4vw,50px)}
+.price{display:inline-block;margin:12px 0 18px;font-weight:800;font-size:14px;padding:5px 12px;border-radius:999px;border:2px dashed currentColor}
+.card ul{list-style:none;display:grid;gap:10px;font-size:17px;margin-bottom:24px}
+.card li::before{content:"✓ ";font-weight:800;color:var(--tan)}
+
+/* app + moment */
+.duo{display:grid;gap:18px}
+@media(min-width:900px){.duo{grid-template-columns:1.2fr .8fr}}
+.app{background:var(--ink);border-radius:28px;padding:clamp(26px,4vw,48px);display:grid;gap:24px;align-items:center;overflow:hidden}
+@media(min-width:620px){.app{grid-template-columns:1fr 180px}}
+.app h3{font-size:clamp(38px,5vw,64px)}
+.app h3 .o{color:var(--tan)}
+.app ul{list-style:none;display:grid;gap:6px;margin:16px 0 22px;font-size:16px}
+.app li::before{content:"● ";color:var(--tan)}
+.mini{width:180px;aspect-ratio:9/18;border-radius:30px;border:6px solid #000;overflow:hidden;justify-self:center;transform:rotate(4deg);box-shadow:0 20px 50px rgba(0,0,0,.5)}
+.mini img{width:100%;height:100%;object-fit:cover;object-position:50% 15%}
+.mom{background:var(--tan);color:var(--ink);border-radius:28px;padding:30px;border:2px solid var(--ink);text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px}
+.mom h3{font-size:clamp(38px,4vw,54px)}
+.ring{width:170px;height:170px;border-radius:50%;background:conic-gradient(var(--ink) var(--p,0%),rgba(10,11,46,.15) 0);display:grid;place-items:center;cursor:pointer;position:relative}
+.ring::after{content:"";position:absolute;inset:10px;border-radius:50%;background:var(--tan)}
+.ring b{position:relative;z-index:1;font-family:Oswald,sans-serif;font-size:44px;direction:ltr}
+
+footer{background:var(--ink);padding-block:50px 30px}
+footer .big{font-size:clamp(70px,16vw,200px);color:var(--co);line-height:.85;direction:ltr;text-align:start}
+footer .row{display:flex;flex-wrap:wrap;gap:12px 26px;justify-content:space-between;margin-top:26px;padding-top:16px;border-top:1px solid var(--line);font-size:15px}
+footer a:hover{color:var(--tan)}
+
+/* lightbox */
+.lb{position:fixed;inset:0;z-index:50;background:rgba(10,11,46,.94);display:grid;place-items:center;padding:16px}
+.lb[hidden]{display:none}
+.lb img{max-width:min(92vw,560px);max-height:82vh;border:6px solid var(--wh);border-radius:8px}
+.lb button{position:absolute;width:50px;height:50px;border-radius:50%;background:var(--wh);color:var(--co);font-size:24px;font-weight:800;border:2px solid var(--ink)}
+.lb .x{top:16px;right:16px}
+.lb .pv{left:16px;top:50%}
+.lb .nx{right:16px;top:50%}
+.lb p{position:absolute;bottom:16px;left:0;right:0;text-align:center;font-weight:800}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="w">
+    <a class="brand" href="#top">SOFIA<b>/</b>CLUB</a>
+    <nav class="links"><a href="#wall" data-i="n1"></a><a href="#passes" data-i="n2"></a><a href="#videos" data-i="n3"></a><a href="#join" data-i="n4"></a></nav>
+    <span class="sp"></span>
+    <div class="lang" id="lang"><button data-l="he" class="on">עב</button><button data-l="ru">RU</button><button data-l="en">EN</button></div>
+    <a class="btn sm hsm" href="app.html" data-i="openApp"></a>
+  </div>
+</header>
+
+<section class="hero" id="top">
+  <div class="w">
+    <div>
+      <span class="chip" data-i="chip"></span>
+      <h1 class="d"><span data-i="h1a"></span><span class="o" data-i="h1b"></span></h1>
+      <p class="sub" data-i="sub"></p>
+      <div class="ctas"><a class="btn" href="#passes" data-i="cta1"></a><a class="btn wh" href="#wall" data-i="cta2"></a></div>
+      <div class="facts"><span>Android</span><span>iPhone</span><span>עב · RU · EN</span><span data-i="fSms"></span></div>
+    </div>
+    <div class="collage">
+      <figure class="stk s1"><i class="tape"></i><img src="img/stage.jpg" alt="Sofia Kostina"><figcaption data-i="cap1"></figcaption></figure>
+      <figure class="stk s2"><i class="tape"></i><img src="img/style.webp" alt="" style="object-position:50% 25%"><figcaption data-i="cap2"></figcaption></figure>
+      <figure class="stk s3"><i class="tape"></i><img src="img/still-upper-press.jpg" alt=""><figcaption data-i="cap3"></figcaption></figure>
+      <div class="badge"><svg viewBox="0 0 128 128" aria-hidden="true"><defs><path id="c" d="M64,64 m-48,0 a48,48 0 1,1 96,0 a48,48 0 1,1 -96,0"/></defs><text direction="ltr" style="direction:ltr;unicode-bidi:bidi-override" font-family="Oswald,sans-serif" font-size="13" font-weight="700" letter-spacing="2.6" fill="#0A0B2E"><textPath href="#c">HOME • GYM • HE • RU • EN • </textPath></text></svg><b>S/</b></div>
+    </div>
+  </div>
+</section>
+
+<div class="marq d" aria-hidden="true"><div id="mq"></div></div>
+
+<section class="wall band" id="wall">
+  <div class="w">
+    <div class="sh"><h2 class="d"><span data-i="wallA"></span> <span class="o" data-i="wallB"></span></h2><p data-i="wallP"></p></div>
+    <div class="grid" id="grid"></div>
+    <p class="note" data-i="wallNote"></p>
+  </div>
+</section>
+
+<section class="band" id="passes">
+  <div class="w">
+    <div class="sh"><h2 class="d"><span data-i="pA"></span> <span class="o" data-i="pB"></span></h2><p data-i="pP"></p></div>
+    <div class="passes">
+      <article class="pass"><img src="img/home-1.webp" alt=""><div class="b"><span class="no">PASS 01</span><div class="tags"><span class="tag o" data-i="tHome"></span><span class="tag" data-i="tBeg"></span></div><h3 class="d" data-i="p1"></h3><p data-i="p1d"></p><div class="ft"><span data-i="tbd"></span><span>→</span></div></div></article>
+      <article class="pass"><img src="img/home-2.webp" alt=""><div class="b"><span class="no">PASS 02</span><div class="tags"><span class="tag o" data-i="tHome"></span><span class="tag" data-i="tAdv"></span></div><h3 class="d" data-i="p2"></h3><p data-i="p2d"></p><div class="ft"><span data-i="tbd"></span><span>→</span></div></div></article>
+      <article class="pass"><img src="img/still-glute-kick.jpg" alt=""><div class="b"><span class="no">PASS 03</span><div class="tags"><span class="tag o" data-i="tGlute"></span><span class="tag" data-i="tHomeGym"></span></div><h3 class="d" data-i="p3"></h3><p data-i="p3d"></p><div class="ft"><span data-i="tbd"></span><span>→</span></div></div></article>
+      <article class="pass"><img src="img/still-upper-raise.jpg" alt=""><div class="b"><span class="no">PASS 04</span><div class="tags"><span class="tag o" data-i="tShoulder"></span><span class="tag" data-i="tGym"></span></div><h3 class="d" data-i="p4"></h3><p data-i="p4d"></p><div class="ft"><span data-i="tbd"></span><span>→</span></div></div></article>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="videos" style="background:var(--co2)">
+  <div class="w">
+    <div class="sh"><h2 class="d"><span data-i="vA"></span> <span class="o" data-i="vB"></span></h2><p data-i="vP"></p></div>
+    <div class="vids">
+      <div class="vid"><div class="vbox"><video src="video/upper.mp4" poster="img/poster-upper.jpg" playsinline preload="metadata"></video><span class="dur">0:34</span><button class="pl" aria-label="play"><i>▶</i></button></div><h3 class="d" data-i="v1"></h3><small data-i="v1s"></small></div>
+      <div class="vid"><div class="vbox"><video src="video/glutes.mp4" poster="img/poster-glutes.jpg" playsinline preload="metadata"></video><span class="dur">0:25</span><button class="pl" aria-label="play"><i>▶</i></button></div><h3 class="d" data-i="v2"></h3><small data-i="v2s"></small></div>
+      <div class="vid"><div class="vbox"><video src="video/squat.mp4" poster="img/poster-squat.jpg" playsinline preload="metadata" muted></video><span class="dur">0:10</span><button class="pl" aria-label="play"><i>▶</i></button></div><h3 class="d" data-i="v3"></h3><small data-i="v3s"></small></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="join">
+  <div class="w">
+    <div class="sh"><h2 class="d"><span data-i="jA"></span> <span class="o" data-i="jB"></span></h2></div>
+    <div class="join">
+      <div class="card"><h3 class="d" data-i="j1"></h3><span class="price" data-i="tbd"></span><ul><li data-i="j1a"></li><li data-i="j1b"></li><li data-i="j1c"></li></ul><a class="btn wh" href="#join" data-i="choose"></a></div>
+      <div class="card f"><h3 class="d" data-i="j2"></h3><span class="price" data-i="tbd"></span><ul><li data-i="j2a"></li><li data-i="j2b"></li><li data-i="j2c"></li></ul><a class="btn" href="#join" data-i="choose"></a></div>
+    </div>
+    <p class="note" style="margin-top:14px" data-i="payNote"></p>
+  </div>
+</section>
+
+<section class="band" style="padding-top:0">
+  <div class="w duo">
+    <div class="app">
+      <div><h3 class="d"><span data-i="aA"></span> <span class="o" data-i="aB"></span></h3><ul><li data-i="a1"></li><li data-i="a2"></li><li data-i="a3"></li><li data-i="a4"></li></ul><a class="btn" href="app.html" data-i="openApp"></a></div>
+      <div class="mini"><img src="img/still-squat-arms.jpg" alt=""></div>
+    </div>
+    <div class="mom"><h3 class="d" data-i="mT"></h3><p data-i="mD"></p><div class="ring" id="ring" role="button" tabindex="0"><b id="rt">3:00</b></div><small style="font-weight:800" data-i="mTap"></small></div>
+  </div>
+</section>
+
+<footer>
+  <div class="w">
+    <div class="big d">SOFIA/</div>
+    <div class="row"><span data-i="foot"></span><span><a href="https://wa.me/972502537201" target="_blank" rel="noopener" data-i="wa"></a> · <a href="#" data-i="privacy"></a> · <a href="index.html" data-i="o1"></a> · <a href="site2.html" data-i="o2"></a></span></div>
+  </div>
+</footer>
+
+<div class="lb" id="lb" hidden><img id="lbImg" alt=""><button class="x" id="lbX" aria-label="close">×</button><button class="pv" id="lbP" aria-label="prev">‹</button><button class="nx" id="lbN" aria-label="next">›</button><p id="lbC"></p></div>
+
+<script>
+{
+const PH=[
+ ["img/stage.jpg","stage"],["img/still-upper-press.jpg","shoulders"],["img/home-1.webp","home"],["img/still-glute-kick.jpg","glutes"],
+ ["img/style.webp","style"],["img/still-squat-arms.jpg","squat"],["img/still-upper-fly.jpg","back"],["img/home-2.webp","home"],
+ ["img/still-glute-lift.jpg","glutes"],["img/still-upper-raise.jpg","shoulders"],["img/still-squat-stand.jpg","squat"],["img/poster-glutes.jpg","glutes"]
+];
+const T={
+he:{n1:"תמונות",n2:"תוכניות",n3:"סרטונים",n4:"הצטרפות",openApp:"לאפליקציה",chip:"מועדון אימונים דיגיטלי לנשים",h1a:"זזות.",h1b:"בלי להתנצל.",
+sub:"תוכניות של סופיה קוסטינה לבית ולחדר הכושר, עם ההדגמות שלה ומעקב אחרי כל סט.",cta1:"לבחירת תוכנית",cta2:"לתמונות",fSms:"כניסה ב־SMS",
+cap1:"על הבמה",cap2:"סטייל",cap3:"כתפיים",mq:["בית","חדר כושר","ישבן","כתפיים","מתחילות","מתקדמות","תזונה","רגע בשבילך"],
+wallA:"קיר",wallB:"התמונות",wallP:"צילומים מקוריים של סופיה ותמונות מתוך סרטוני ההדגמה שלה. לחצי על תמונה להגדלה.",wallNote:"חלק מהתמונות לקוחות מתוך סרטוני ההדגמה.",
+lab:{stage:"במה",shoulders:"כתפיים",home:"בית",glutes:"ישבן",style:"סטייל",squat:"סקוואט",back:"גב"},
+pA:"בחרי",pB:"כרטיס",pP:"בבית או בחדר הכושר, מתחילות או מתקדמות. כל תוכנית בנויה סביב הדגמות של סופיה.",
+tHome:"בית",tGym:"חדר כושר",tHomeGym:"בית וחדר כושר",tBeg:"מתחילות",tAdv:"מתקדמות",tGlute:"ישבן",tShoulder:"כתפיים",
+p1:"מתחילות בבית",p1d:"נכנסות לתנועה עם ציוד מינימלי ובקצב שלך.",p2:"מתקדמות בבית",p2d:"יותר עומס ויותר אתגר, בלי לצאת מהסלון.",
+p3:"ישבן",p3d:"דגש על פלג הגוף התחתון, עם גומייה וכיסא או בחדר הכושר.",p4:"כתפיים ופלג עליון",p4d:"כתפיים, גב וזרועות למתאמנות מתקדמות.",tbd:"מחיר בהחלטה",
+vA:"סופיה",vB:"מדגימה",vP:"קטעי הדגמה מקוריים. הם אינם אימון מלא, וצפייה בהם לא נחשבת השלמת אימון.",
+v1:"פלג גוף עליון",v1s:"0:34 · קול מקורי",v2:"ישבן עם גומייה וכיסא",v2s:"0:25 · קול מקורי",v3:"סקוואט עם הרמת ידיים",v3s:"0:10 · ללא קול",
+jA:"איך",jB:"מצטרפות",j1:"תוכנית בודדת",j1a:"נפתחת מיד ובמלואה",j1b:"הדגמות של סופיה",j1c:"מעקב סטים, משקלים וחזרות",
+j2:"מנוי חודשי",j2a:"מסלול מדורג שנפתח שלב אחר שלב",j2b:"יומן תזונה ומחשבון מנות",j2c:"הצעת תוכנית המשך",choose:"לבחירה",
+payNote:"הדגמה פרטית: המחירים ומשך הגישה עוד בהחלטה, ואין חיוב או מנוי פעיל.",
+aA:"הכול",aB:"באפליקציה",a1:"כניסה עם טלפון וקוד SMS",a2:"יומן כוח: סט, משקל, חזרות",a3:"יומן תזונה: חלבון, פחמימות, שומן",a4:"תזכורות רק בהסכמה ותמיכה ב־WhatsApp",
+mT:"רגע בשבילך",mD:"שלוש דקות של תנועה ונשימה, בקצב שלך.",mTap:"לחצי על העיגול להתחלה",
+foot:"הדגמה פרטית · ללא חיוב",wa:"תמיכה ב־WhatsApp",privacy:"מדיניות פרטיות",o1:"גרסה 1",o2:"גרסה 2"},
+ru:{n1:"Фото",n2:"Программы",n3:"Видео",n4:"Вступить",openApp:"Приложение",chip:"Цифровой клуб тренировок для женщин",h1a:"Двигайся.",h1b:"Без извинений.",
+sub:"Программы Софии Костиной для дома и зала — с её демонстрациями и учётом каждого подхода.",cta1:"Выбрать программу",cta2:"К фото",fSms:"Вход по SMS",
+cap1:"На сцене",cap2:"Стиль",cap3:"Плечи",mq:["Дом","Зал","Ягодицы","Плечи","Новичкам","Продвинутым","Питание","Момент для себя"],
+wallA:"Стена",wallB:"фото",wallP:"Оригинальные фото Софии и кадры из её демо-видео. Нажми на фото, чтобы увеличить.",wallNote:"Часть фото — кадры из демо-видео.",
+lab:{stage:"Сцена",shoulders:"Плечи",home:"Дом",glutes:"Ягодицы",style:"Стиль",squat:"Присед",back:"Спина"},
+pA:"Выбери",pB:"карту",pP:"Дома или в зале, новичкам или продвинутым. Каждая программа построена вокруг демонстраций Софии.",
+tHome:"Дом",tGym:"Зал",tHomeGym:"Дом и зал",tBeg:"Новичкам",tAdv:"Продвинутым",tGlute:"Ягодицы",tShoulder:"Плечи",
+p1:"Новичкам дома",p1d:"Начинаем с минимумом инвентаря и в твоём темпе.",p2:"Продвинутым дома",p2d:"Больше нагрузки и вызова, не выходя из дома.",
+p3:"Ягодицы",p3d:"Акцент на низ тела — с резинкой и стулом или в зале.",p4:"Плечи и верх",p4d:"Плечи, спина и руки для продвинутых.",tbd:"Цена обсуждается",
+vA:"София",vB:"показывает",vP:"Оригинальные демо-фрагменты. Это не полная тренировка, и просмотр не засчитывается как выполнение.",
+v1:"Верх тела",v1s:"0:34 · оригинальный звук",v2:"Ягодицы с резинкой и стулом",v2s:"0:25 · оригинальный звук",v3:"Присед с подъёмом рук",v3s:"0:10 · без звука",
+jA:"Как",jB:"вступить",j1:"Отдельная программа",j1a:"Открывается сразу и полностью",j1b:"Демонстрации Софии",j1c:"Учёт подходов, веса и повторов",
+j2:"Подписка на месяц",j2a:"Поэтапное открытие",j2b:"Дневник питания и калькулятор порций",j2c:"Предложение следующей программы",choose:"Выбрать",
+payNote:"Частное демо: цены и срок доступа ещё обсуждаются, оплаты и активной подписки нет.",
+aA:"Всё",aB:"в приложении",a1:"Вход по номеру и SMS-коду",a2:"Дневник силы: подход, вес, повторы",a3:"Питание: белки, углеводы, жиры",a4:"Напоминания только с согласия и поддержка в WhatsApp",
+mT:"Момент для себя",mD:"Три минуты движения и дыхания в твоём темпе.",mTap:"Нажми на круг, чтобы начать",
+foot:"Частное демо · без оплаты",wa:"Поддержка в WhatsApp",privacy:"Политика конфиденциальности",o1:"Версия 1",o2:"Версия 2"},
+en:{n1:"Photos",n2:"Programs",n3:"Videos",n4:"Join",openApp:"Open the app",chip:"A digital training club for women",h1a:"Move.",h1b:"No apologies.",
+sub:"Sofia Kostina's home and gym programs, with her demos and tracking for every set.",cta1:"Choose a program",cta2:"See photos",fSms:"SMS login",
+cap1:"On stage",cap2:"Style",cap3:"Shoulders",mq:["Home","Gym","Glutes","Shoulders","Beginner","Advanced","Nutrition","A moment for you"],
+wallA:"Photo",wallB:"wall",wallP:"Sofia's original photos and stills from her demo videos. Tap a photo to enlarge it.",wallNote:"Some images are stills from the demo videos.",
+lab:{stage:"Stage",shoulders:"Shoulders",home:"Home",glutes:"Glutes",style:"Style",squat:"Squat",back:"Back"},
+pA:"Pick your",pB:"pass",pP:"Home or gym, beginner or advanced. Every program is built around Sofia's demos.",
+tHome:"Home",tGym:"Gym",tHomeGym:"Home & gym",tBeg:"Beginner",tAdv:"Advanced",tGlute:"Glutes",tShoulder:"Shoulders",
+p1:"Home · Beginner",p1d:"Get moving with minimal gear, at your pace.",p2:"Home · Advanced",p2d:"More load, more challenge, without leaving home.",
+p3:"Glutes",p3d:"Lower-body focus, with a band and chair or in the gym.",p4:"Shoulders & upper",p4d:"Shoulders, back and arms for advanced trainees.",tbd:"Price TBD",
+vA:"Sofia",vB:"shows you",vP:"Original demo clips. They aren't full workouts, and watching doesn't count as a completed session.",
+v1:"Upper body",v1s:"0:34 · original audio",v2:"Glutes with band and chair",v2s:"0:25 · original audio",v3:"Squat with arm raise",v3s:"0:10 · no audio",
+jA:"How to",jB:"join",j1:"Single program",j1a:"Unlocks instantly, in full",j1b:"Demos by Sofia",j1c:"Track sets, weights and reps",
+j2:"Monthly membership",j2a:"A staged path, step by step",j2b:"Nutrition log and portion calculator",j2c:"A follow-up program offer",choose:"Choose",
+payNote:"Private demo: pricing and access length are still being decided; no charge and no active membership.",
+aA:"All in",aB:"the app",a1:"Phone number + SMS code login",a2:"Strength log: set, weight, reps",a3:"Nutrition log: protein, carbs, fat",a4:"Opt-in reminders and WhatsApp support",
+mT:"A moment for you",mD:"Three minutes of movement and breath, at your own pace.",mTap:"Tap the circle to start",
+foot:"Private demo · no charges",wa:"WhatsApp support",privacy:"Privacy policy",o1:"Version 1",o2:"Version 2"}
+};
+let lang="he",cur=0;
+const grid=document.getElementById("grid");
+function setLang(l){
+  lang=l;const d=T[l];document.documentElement.lang=l;document.documentElement.dir=l==="he"?"rtl":"ltr";
+  document.querySelectorAll("[data-i]").forEach(e=>{const v=d[e.dataset.i];if(typeof v==="string")e.textContent=v});
+  const m=d.mq.map(s=>`<span>${s}</span><span>✦</span>`).join("");document.getElementById("mq").innerHTML=m+m;
+  grid.innerHTML=PH.map(([src,k],i)=>`<button class="ph ${i%3===1?"t":""}" data-n="${i}"><img src="${src}" alt="${d.lab[k]}" loading="lazy"><span>${d.lab[k]}</span></button>`).join("");
+  document.querySelectorAll("#lang button").forEach(b=>b.classList.toggle("on",b.dataset.l===l));
+  try{localStorage.setItem("sofia3-lang",l)}catch(e){}
+}
+document.getElementById("lang").onclick=e=>{const b=e.target.closest("button");if(b)setLang(b.dataset.l)};
+
+// lightbox
+const lb=document.getElementById("lb"),li=document.getElementById("lbImg"),lc=document.getElementById("lbC");
+const show=i=>{cur=(i+PH.length)%PH.length;li.src=PH[cur][0];lc.textContent=T[lang].lab[PH[cur][1]]+" · "+(cur+1)+"/"+PH.length;lb.hidden=false};
+grid.onclick=e=>{const b=e.target.closest(".ph");if(b)show(+b.dataset.n)};
+document.getElementById("lbX").onclick=()=>lb.hidden=true;
+document.getElementById("lbP").onclick=()=>show(cur-1);
+document.getElementById("lbN").onclick=()=>show(cur+1);
+lb.onclick=e=>{if(e.target===lb)lb.hidden=true};
+document.addEventListener("keydown",e=>{if(lb.hidden)return;if(e.key==="Escape")lb.hidden=true;if(e.key==="ArrowRight")show(cur+1);if(e.key==="ArrowLeft")show(cur-1)});
+
+// videos
+document.querySelectorAll(".vbox").forEach(w=>{const v=w.querySelector("video");
+  w.querySelector(".pl").onclick=()=>{document.querySelectorAll(".vbox video").forEach(o=>{if(o!==v)o.pause()});w.classList.add("on");v.controls=true;v.play()};
+  v.addEventListener("play",()=>document.querySelectorAll(".vbox video").forEach(o=>{if(o!==v)o.pause()}))});
+
+// 3-minute moment
+let left=180,iv=null;const ring=document.getElementById("ring"),rt=document.getElementById("rt");
+const tick=()=>{rt.textContent=Math.floor(left/60)+":"+String(left%60).padStart(2,"0");ring.style.setProperty("--p",((180-left)/180*100)+"%")};
+const toggle=()=>{if(iv){clearInterval(iv);iv=null;return}if(left<=0)left=180;iv=setInterval(()=>{left--;tick();if(left<=0){clearInterval(iv);iv=null}},1000)};
+ring.onclick=toggle;ring.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();toggle()}};
+
+let sl="he";try{sl=localStorage.getItem("sofia3-lang")||"he"}catch(e){}
+setLang(T[sl]?sl:"he");
+}
+</script>
+</body>
+</html>
