@@ -1,17 +1,17 @@
 <!doctype html>
-<html lang="he" dir="rtl" data-theme="pink">
+<html lang="he" dir="rtl" data-pal="pink">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>SOFIA — Editorial</title>
+<title>Sofia Editorial</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@400;700;900&family=Playfair+Display:ital,wght@0,500;0,800;1,500;1,800&family=Assistant:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
-:root,[data-theme="pink"]{
+:root,[data-pal="pink"]{
   --paper:#FDEFF5; --paper2:#F7B9D3; --ink:#1F1F1F; --soft:#5b4450;
   --hot:#D84C8C; --deep:#7A1E3D; --on-deep:#FDEFF5; --rule:rgba(31,31,31,.18);
 }
-[data-theme="lime"]{
+[data-pal="lime"]{
   --paper:#F5F5F3; --paper2:#D9D9D6; --ink:#111111; --soft:#4a4a48;
   --hot:#7BAF2E; --deep:#111111; --on-deep:#CFFF4D; --rule:rgba(17,17,17,.18);
 }
@@ -51,7 +51,7 @@ button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
 .issue{display:flex;justify-content:space-between;font-size:12px;letter-spacing:.2em;text-transform:uppercase;border-top:1px solid rgba(255,255,255,.4);padding-top:12px;margin-top:22px;gap:12px}
 .mega{font-family:"Playfair Display","Frank Ruhl Libre",serif;font-weight:800;font-size:clamp(70px,19vw,260px);line-height:.82;letter-spacing:-.03em;direction:ltr;text-align:left}
 .mega i{font-weight:500;color:var(--paper2)}
-[data-theme="lime"] .mega i{color:#CFFF4D}
+[data-pal="lime"] .mega i{color:#CFFF4D}
 .hero p.dek{font-family:"Frank Ruhl Libre","Playfair Display",serif;font-size:clamp(20px,2.6vw,30px);max-width:24ch;margin-top:14px;line-height:1.25}
 .snd{position:absolute;top:80px;inset-inline-start:16px;z-index:2;border:1px solid rgba(255,255,255,.5);border-radius:999px;padding:8px 14px;font-size:13px;color:#fff;background:rgba(0,0,0,.25);backdrop-filter:blur(4px)}
 @media(min-width:760px){.snd{inset-inline-start:40px}}
@@ -61,7 +61,7 @@ button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
 .tick div{display:inline-block;animation:tk 30s linear infinite}
 .tick span{margin:0 26px}
 .tick b{font-style:normal;color:var(--hot)}
-[data-theme="lime"] .tick b{color:#CFFF4D}
+[data-pal="lime"] .tick b{color:#CFFF4D}
 @keyframes tk{to{transform:translateX(-50%)}}
 [dir="rtl"] .tick div{animation-name:tkr}
 @keyframes tkr{to{transform:translateX(50%)}}
@@ -132,7 +132,7 @@ figcaption{position:absolute;bottom:14px;inset-inline-start:16px;font-size:12px;
 .way ul{list-style:none;font-size:17px;line-height:1.9}
 .way li::before{content:"— ";color:var(--hot);font-weight:800}
 .way.inv{background:var(--hot);color:#fff}
-[data-theme="lime"] .way.inv{background:#CFFF4D;color:#111}
+[data-pal="lime"] .way.inv{background:#CFFF4D;color:#111}
 .way.inv li::before{color:inherit}
 
 /* app band */
@@ -269,7 +269,7 @@ footer a:hover{color:var(--hot)}
 <footer>
   <div class="pad">
     <div class="mark">Sofia.</div>
-    <div class="row"><span data-i="foot"></span><span><a href="https://wa.me/972502537201" target="_blank" rel="noopener" data-i="support"></a> · <a href="#" data-i="privacy"></a> · <a href="index.html" data-i="other"></a></span></div>
+    <div class="row"><span data-i="foot"></span><span><a href="https://wa.me/972502537201" target="_blank" rel="noopener" data-i="support"></a> · <a href="#" data-i="privacy"></a> · <a href="./" data-i="other"></a> · <a href="site3.html">SOFIA/CLUB</a></span></div>
   </div>
 </footer>
 
@@ -347,7 +347,7 @@ function setLang(l){
   document.querySelectorAll(".bar [data-l]").forEach(b=>b.classList.toggle("on",b.dataset.l===l));
   try{localStorage.setItem("sofia2-lang",l)}catch(e){}
 }
-function setTheme(t){document.documentElement.dataset.theme=t;document.querySelectorAll(".bar [data-t]").forEach(b=>b.classList.toggle("on",b.dataset.t===t));try{localStorage.setItem("sofia2-theme",t)}catch(e){}}
+function setTheme(t){document.documentElement.dataset.pal=t;document.querySelectorAll(".bar [data-t]").forEach(b=>b.classList.toggle("on",b.dataset.t===t));try{localStorage.setItem("sofia2-theme",t)}catch(e){}}
 document.querySelector(".bar").onclick=e=>{const b=e.target.closest("button");if(!b)return;if(b.dataset.l)setLang(b.dataset.l);if(b.dataset.t)setTheme(b.dataset.t)};
 document.getElementById("snd").onclick=()=>{heroV.muted=!heroV.muted;heroV.play();setLang(lang)};
 
