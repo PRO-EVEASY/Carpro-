@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="he" dir="rtl" data-theme="lime">
+<html lang="he" dir="rtl" data-pal="lime">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -8,8 +8,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;900&display=swap" rel="stylesheet">
 <style>
-:root,[data-theme="lime"]{--bg:#111111;--s1:#1b1b1b;--s2:#2B2B2B;--line:#363636;--ink:#F5F5F3;--mut:#D9D9D6;--dim:#8f8f8b;--acc:#CFFF4D;--acc2:#7BAF2E;--on:#111111;--glow:rgba(207,255,77,.22)}
-[data-theme="pink"]{--bg:#1F1F1F;--s1:#2a1c23;--s2:#3a2430;--line:#4c2e3c;--ink:#FDEFF5;--mut:#F7B9D3;--dim:#b98ea1;--acc:#D84C8C;--acc2:#7A1E3D;--on:#FDEFF5;--glow:rgba(216,76,140,.28)}
+:root,[data-pal="lime"]{--bg:#111111;--s1:#1b1b1b;--s2:#2B2B2B;--line:#363636;--ink:#F5F5F3;--mut:#D9D9D6;--dim:#8f8f8b;--acc:#CFFF4D;--acc2:#7BAF2E;--on:#111111;--glow:rgba(207,255,77,.22)}
+[data-pal="pink"]{--bg:#1F1F1F;--s1:#2a1c23;--s2:#3a2430;--line:#4c2e3c;--ink:#FDEFF5;--mut:#F7B9D3;--dim:#b98ea1;--acc:#D84C8C;--acc2:#7A1E3D;--on:#FDEFF5;--glow:rgba(216,76,140,.28)}
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
 html,body{height:100%}
 body{font-family:Rubik,system-ui,sans-serif;background:#0b0b0b;color:var(--ink);display:flex;align-items:center;justify-content:center;gap:60px;min-height:100%}
@@ -271,7 +271,7 @@ const todayStr=()=>new Date().toISOString().slice(0,10);
 
 function apply(){
   document.documentElement.lang=D.lang;document.documentElement.dir=D.lang==="he"?"rtl":"ltr";
-  document.documentElement.dataset.theme=D.theme;
+  document.documentElement.dataset.pal=D.theme;
   document.getElementById("sideTxt").textContent=t("side");document.getElementById("sideLink").textContent=t("sideLink");
 }
 function go(scr,extra){if(S.mom.iv&&scr!=="moment"){clearInterval(S.mom.iv);S.mom.iv=null}Object.assign(S,{scr},extra||{});render();const b=dev.querySelector(".body");if(b)b.scrollTop=0}
