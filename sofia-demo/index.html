@@ -75,6 +75,8 @@ h1 em{font-style:normal;color:var(--acc);display:block}
   linear-gradient(160deg,var(--card),var(--bg2));border:1px solid var(--line);display:flex;align-items:flex-end}
 .ph .cap{position:relative;z-index:1;margin:16px;padding:10px 14px;border-radius:14px;background:color-mix(in srgb,var(--bg) 78%,transparent);backdrop-filter:blur(6px);font-size:13px;color:var(--muted);display:flex;gap:10px;align-items:center}
 .ph .cap svg{flex:none;color:var(--acc)}
+.ph>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 20%}
+.ph.photo::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.55),transparent 40%);pointer-events:none}
 .ph .big{position:absolute;inset:0;display:grid;place-items:center;font-weight:900;font-size:clamp(70px,14vw,150px);letter-spacing:-.04em;color:color-mix(in srgb,var(--acc) 14%,transparent);direction:ltr;user-select:none}
 .hero-ph{aspect-ratio:4/5;transform:rotate(-2deg);box-shadow:0 30px 80px rgba(0,0,0,.5)}
 [dir="ltr"] .hero-ph{transform:rotate(2deg)}
@@ -211,9 +213,14 @@ details[open] summary::after{transform:rotate(45deg)}
 details p{color:var(--muted);margin-top:10px;max-width:70ch}
 
 /* cta / footer */
-.final{text-align:center;padding:90px 0}
+.final{text-align:center;padding-block:90px}
+.fin-grid{display:grid;gap:32px;align-items:center}
+.fin-ph{aspect-ratio:5/6;max-width:420px;width:100%;margin:0 auto;transform:rotate(2deg)}
+[dir="ltr"] .fin-ph{transform:rotate(-2deg)}
 .final h2{margin:0 auto 20px;max-width:18ch}
 .final .ctas{justify-content:center}
+@media(min-width:820px){.fin-grid{grid-template-columns:.8fr 1.2fr}.final{text-align:start}.final .ctas{justify-content:flex-start}.final h2{margin-inline:0}}
+.ph .cap:empty{display:none}
 footer{border-top:1px solid var(--line);padding:36px 0;font-size:14px;color:var(--dim)}
 footer .wrap{display:flex;flex-wrap:wrap;gap:16px 28px;justify-content:space-between;align-items:center}
 footer a:hover{color:var(--acc)}
@@ -277,9 +284,8 @@ footer a:hover{color:var(--acc)}
       </div>
     </div>
     <div class="hero-side">
-      <div class="ph hero-ph">
-        <div class="big">SOFIA</div>
-        <div class="cap"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="3"/><circle cx="12" cy="12" r="3.5"/></svg><span data-i="phHero"></span></div>
+      <div class="ph hero-ph photo">
+        <img src="img/stage.jpg" alt="Sofia Kostina" style="object-position:50% 12%">
       </div>
       <div class="float f1"><span data-i="f1"></span><small data-i="f1s"></small></div>
       <div class="float f2"><span data-i="f2"></span><small data-i="f2s"></small></div>
@@ -304,25 +310,25 @@ footer a:hover{color:var(--acc)}
     </div>
     <div class="grid4">
       <article class="prog reveal" data-k="home beg">
-        <div class="ph"><div class="big">01</div></div>
+        <div class="ph photo"><img src="img/home-1.webp" alt="" style="object-position:50% 8%"></div>
         <div class="tags"><span class="tag a" data-i="tHome"></span><span class="tag" data-i="tBeg"></span></div>
         <h3 data-i="p1"></h3><p data-i="p1d"></p>
         <div class="foot"><span data-i="price"></span><b>→</b></div>
       </article>
       <article class="prog reveal" data-k="home adv">
-        <div class="ph"><div class="big">02</div></div>
+        <div class="ph photo"><img src="img/home-2.webp" alt="" style="object-position:50% 10%"></div>
         <div class="tags"><span class="tag a" data-i="tHome"></span><span class="tag" data-i="tAdv"></span></div>
         <h3 data-i="p2"></h3><p data-i="p2d"></p>
         <div class="foot"><span data-i="price"></span><b>→</b></div>
       </article>
       <article class="prog reveal" data-k="gym beg adv">
-        <div class="ph"><div class="big">03</div></div>
+        <div class="ph"><div class="big">03</div><div class="cap" data-i="gymPh"></div></div>
         <div class="tags"><span class="tag a" data-i="tGym"></span><span class="tag" data-i="tGlute"></span></div>
         <h3 data-i="p3"></h3><p data-i="p3d"></p>
         <div class="foot"><span data-i="price"></span><b>→</b></div>
       </article>
       <article class="prog reveal" data-k="gym adv">
-        <div class="ph"><div class="big">04</div></div>
+        <div class="ph"><div class="big">04</div><div class="cap" data-i="gymPh"></div></div>
         <div class="tags"><span class="tag a" data-i="tGym"></span><span class="tag" data-i="tShoulder"></span></div>
         <h3 data-i="p4"></h3><p data-i="p4d"></p>
         <div class="foot"><span data-i="price"></span><b>→</b></div>
@@ -356,11 +362,11 @@ footer a:hover{color:var(--acc)}
     <div class="sh reveal"><h2 data-i="demoT"></h2><p class="sub" data-i="demoS"></p></div>
     <div class="demos">
       <div class="demo reveal">
-        <div class="ph"><div class="big">UPPER</div><span class="dur">0:34</span><div class="play"><span><svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span></div></div>
+        <div class="ph photo"><img src="img/home-2.webp" alt="" style="object-position:50% 15%"><div class="cap" data-i="poster"></div><span class="dur">0:34</span><div class="play"><span><svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span></div></div>
         <div class="body"><h3 data-i="d1"></h3><p class="note" data-i="dNote"></p></div>
       </div>
       <div class="demo reveal">
-        <div class="ph"><div class="big">GLUTES</div><span class="dur">0:25</span><div class="play"><span><svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span></div></div>
+        <div class="ph photo"><img src="img/home-1.webp" alt="" style="object-position:50% 30%"><div class="cap" data-i="poster"></div><span class="dur">0:25</span><div class="play"><span><svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span></div></div>
         <div class="body"><h3 data-i="d2"></h3><p class="note" data-i="dNote"></p></div>
       </div>
     </div>
@@ -460,10 +466,15 @@ footer a:hover{color:var(--acc)}
 </section>
 
 <div class="final wrap reveal">
+  <div class="fin-grid">
+  <div class="ph photo fin-ph"><img src="img/style.webp" alt="" style="object-position:50% 25%"></div>
+  <div class="fin-txt">
   <h2 data-i="finT"></h2>
   <div class="ctas">
     <button class="btn btn-acc" data-open="login" data-i="login"></button>
     <a class="btn btn-ghost" href="https://wa.me/972502537201" target="_blank" rel="noopener" data-i="wa"></a>
+  </div>
+  </div>
   </div>
 </div>
 
@@ -495,7 +506,7 @@ footer a:hover{color:var(--acc)}
 
 <script>
 const T={
-he:{ribbon:"טיוטת עיצוב פרטית להדגמה · המקומות המסומנים מיועדים לצילומים ולסרטונים המקוריים של סופיה",
+he:{ribbon:"טיוטת עיצוב פרטית להדגמה · צילומים מקוריים של סופיה · הסרטונים יוטמעו בהמשך",gymPh:"צילום מחדר הכושר — בהמשך",poster:"תמונת שער זמנית · הסרטון המקורי יוטמע כאן",
 nav1:"תוכניות",nav2:"הדגמות",nav3:"האפליקציה",nav4:"שאלות",login:"כניסה",
 kicker:"פלטפורמת אימונים לנשים",h1a:"החדר שלך.",h1b:"הקצב שלך.",
 lead:"תוכניות אימון של סופיה קוסטינה לבית ולחדר הכושר — עם הדגמות שלה, מעקב אחרי כל סט ויומן תזונה. בלי שיפוטיות, רק את ומה שמתאים לך.",
@@ -542,7 +553,7 @@ lgT:"כניסה",lgS:"נשלח לך קוד בהודעת SMS",lgS2:"הזיני א
 demoOnly:"מסך הדגמה: לא נשלחת הודעת SMS ולא נוצר חשבון.",
 payT:"בקשת קישור תשלום",payS:"בחרי אמצעי תשלום",payWarn:"הדגמה בלבד: אין חיוב, אין אימות תשלום ואין מנוי פעיל."},
 
-ru:{ribbon:"Частный демо-макет · отмеченные места — для оригинальных фото и видео Софии",
+ru:{ribbon:"Частный демо-макет · оригинальные фото Софии · видео будут добавлены позже",gymPh:"Фото из зала — позже",poster:"Временная обложка · здесь будет оригинальное видео",
 nav1:"Программы",nav2:"Демо",nav3:"Приложение",nav4:"Вопросы",login:"Войти",
 kicker:"Платформа тренировок для женщин",h1a:"Твой зал.",h1b:"Твой ритм.",
 lead:"Программы Софии Костиной для дома и зала — с её демонстрациями, учётом каждого подхода и дневником питания. Без осуждения — только ты и то, что подходит тебе.",
@@ -589,7 +600,7 @@ lgT:"Вход",lgS:"Мы отправим тебе код по SMS",lgS2:"Вве
 demoOnly:"Демо-экран: SMS не отправляется, аккаунт не создаётся.",
 payT:"Запрос ссылки на оплату",payS:"Выбери способ оплаты",payWarn:"Только демо: нет списания, проверки оплаты и активной подписки."},
 
-en:{ribbon:"Private design demo · marked spots are for Sofia's original photos and videos",
+en:{ribbon:"Private design demo · Sofia's original photos · videos to be embedded later",gymPh:"Gym photo — coming later",poster:"Temporary cover · the original video goes here",
 nav1:"Programs",nav2:"Demos",nav3:"The app",nav4:"FAQ",login:"Log in",
 kicker:"A training platform for women",h1a:"Your room.",h1b:"Your pace.",
 lead:"Sofia Kostina's training programs for home and gym — with her demos, tracking for every set and a nutrition log. No judgement, just you and what works for you.",
