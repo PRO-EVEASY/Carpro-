@@ -138,15 +138,18 @@ h2 em{font-style:normal;color:var(--acc)}
 
 /* demos */
 .demos{display:grid;gap:16px}
-@media(min-width:820px){.demos{grid-template-columns:1fr 1fr}}
-.demo{border-radius:var(--r);overflow:hidden;background:var(--card)}
-.demo .ph{aspect-ratio:9/12;border-radius:0;border:0}
-@media(min-width:820px){.demo .ph{aspect-ratio:4/4}}
-.play{position:absolute;inset:0;display:grid;place-items:center;z-index:1}
+@media(min-width:640px){.demos{grid-template-columns:1fr 1fr}}
+@media(min-width:980px){.demos{grid-template-columns:repeat(3,1fr)}}
+.demo{border-radius:var(--r);overflow:hidden;background:var(--card);width:100%;max-width:440px;margin:0 auto}
+.vid{position:relative;aspect-ratio:9/16;background:#000}
+.vid video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.vid.playing video{object-fit:contain}
+.vid.playing .play,.vid.playing .dur,.vid.playing .mute{display:none}
+.mute{position:absolute;top:14px;inset-inline-start:14px;z-index:1;background:var(--bg);padding:4px 10px;border-radius:999px;font-size:12px;color:var(--muted)}
+.play{position:absolute;inset:0;display:grid;place-items:center;z-index:1;background:linear-gradient(to top,rgba(0,0,0,.35),transparent 45%)}
 .play span{width:78px;height:78px;border-radius:50%;background:var(--acc);display:grid;place-items:center;box-shadow:0 0 0 14px var(--glow);transition:transform .2s}
 .demo:hover .play span{transform:scale(1.08)}
-.play svg{color:var(--on-acc);margin-inline-start:4px}
-[dir="rtl"] .play svg{transform:scaleX(-1);margin-inline-start:0;margin-inline-end:4px}
+.play svg{color:var(--on-acc);margin-left:4px}
 .dur{position:absolute;top:14px;inset-inline-end:14px;z-index:1;background:var(--bg);padding:4px 10px;border-radius:999px;font-size:13px;font-weight:700;direction:ltr}
 .demo .body{padding:20px 22px}
 .demo h3{font-size:20px}
@@ -362,12 +365,16 @@ footer a:hover{color:var(--acc)}
     <div class="sh reveal"><h2 data-i="demoT"></h2><p class="sub" data-i="demoS"></p></div>
     <div class="demos">
       <div class="demo reveal">
-        <div class="ph photo"><img src="img/home-2.webp" alt="" style="object-position:50% 15%"><div class="cap" data-i="poster"></div><span class="dur">0:34</span><div class="play"><span><svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span></div></div>
+        <div class="vid"><video src="video/upper.mp4" poster="img/poster-upper.jpg" playsinline preload="metadata"></video><span class="dur">0:34</span><button class="play" aria-label="play"><span><svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span></button></div>
         <div class="body"><h3 data-i="d1"></h3><p class="note" data-i="dNote"></p></div>
       </div>
       <div class="demo reveal">
-        <div class="ph photo"><img src="img/home-1.webp" alt="" style="object-position:50% 30%"><div class="cap" data-i="poster"></div><span class="dur">0:25</span><div class="play"><span><svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span></div></div>
+        <div class="vid"><video src="video/glutes.mp4" poster="img/poster-glutes.jpg" playsinline preload="metadata"></video><span class="dur">0:25</span><button class="play" aria-label="play"><span><svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span></button></div>
         <div class="body"><h3 data-i="d2"></h3><p class="note" data-i="dNote"></p></div>
+      </div>
+      <div class="demo reveal">
+        <div class="vid"><video src="video/squat.mp4" poster="img/poster-squat.jpg" playsinline preload="metadata" muted></video><span class="dur">0:10</span><span class="mute" data-i="noAudio"></span><button class="play" aria-label="play"><span><svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span></button></div>
+        <div class="body"><h3 data-i="d3"></h3><p class="note" data-i="dNote"></p></div>
       </div>
     </div>
   </div>
@@ -506,7 +513,7 @@ footer a:hover{color:var(--acc)}
 
 <script>
 const T={
-he:{ribbon:"טיוטת עיצוב פרטית להדגמה · צילומים מקוריים של סופיה · הסרטונים יוטמעו בהמשך",gymPh:"צילום מחדר הכושר — בהמשך",poster:"תמונת שער זמנית · הסרטון המקורי יוטמע כאן",
+he:{ribbon:"טיוטת עיצוב פרטית להדגמה · צילומים וסרטונים מקוריים של סופיה",gymPh:"צילום מחדר הכושר — בהמשך",poster:"תמונת שער זמנית · הסרטון המקורי יוטמע כאן",
 nav1:"תוכניות",nav2:"הדגמות",nav3:"האפליקציה",nav4:"שאלות",login:"כניסה",
 kicker:"פלטפורמת אימונים לנשים",h1a:"החדר שלך.",h1b:"הקצב שלך.",
 lead:"תוכניות אימון של סופיה קוסטינה לבית ולחדר הכושר — עם הדגמות שלה, מעקב אחרי כל סט ויומן תזונה. בלי שיפוטיות, רק את ומה שמתאים לך.",
@@ -525,7 +532,7 @@ planT:"איך <em>מצטרפות</em>",planS:"מבנה התוכניות, המח�
 pl1:"תוכנית בודדת",pl1a:"פתיחה מיידית של כל התוכנית",pl1b:"הדגמות תרגילים של סופיה",pl1c:"מעקב השלמות, משקלים וחזרות",
 pl2:"מנוי חודשי",pl2a:"מסלול מדורג שנפתח שלב אחר שלב",pl2b:"יומן תזונה, מחשבון ומתכונים",pl2c:"הצעת תוכנית המשך",
 tbd:"מחיר: ממתין להחלטה",choose:"לבחירה",
-demoT:"סופיה <em>מדגימה</em>",demoS:"קטעי הדגמה מקוריים עם האודיו של סופיה. כאן יוצגו הסרטונים האמיתיים.",
+demoT:"סופיה <em>מדגימה</em>",demoS:"קטעי הדגמה מקוריים של סופיה, עם הקול המקורי. לחצי והפעילי.",d3:"הדגמה · סקוואט עם הרמת ידיים",noAudio:"ללא קול",
 d1:"הדגמה · פלג גוף עליון",d2:"הדגמה · ישבן עם גומייה וכיסא",dNote:"קטע הדגמה, לא אימון מלא. צפייה אינה נחשבת השלמת אימון.",
 hi:"היי 👋",today:"האימון של היום",todayW:"פלג גוף תחתון · בית",
 ex1:"סקוואט",ex2:"גשר ישבן",ex3:"לאנג׳ אחורי",ex4:"הרחקת ירך",progress:"התקדמות האימון",sample:"נתונים לדוגמה · לחצי על הריבוע",
@@ -553,7 +560,7 @@ lgT:"כניסה",lgS:"נשלח לך קוד בהודעת SMS",lgS2:"הזיני א
 demoOnly:"מסך הדגמה: לא נשלחת הודעת SMS ולא נוצר חשבון.",
 payT:"בקשת קישור תשלום",payS:"בחרי אמצעי תשלום",payWarn:"הדגמה בלבד: אין חיוב, אין אימות תשלום ואין מנוי פעיל."},
 
-ru:{ribbon:"Частный демо-макет · оригинальные фото Софии · видео будут добавлены позже",gymPh:"Фото из зала — позже",poster:"Временная обложка · здесь будет оригинальное видео",
+ru:{ribbon:"Частный демо-макет · оригинальные фото и видео Софии",gymPh:"Фото из зала — позже",poster:"Временная обложка · здесь будет оригинальное видео",
 nav1:"Программы",nav2:"Демо",nav3:"Приложение",nav4:"Вопросы",login:"Войти",
 kicker:"Платформа тренировок для женщин",h1a:"Твой зал.",h1b:"Твой ритм.",
 lead:"Программы Софии Костиной для дома и зала — с её демонстрациями, учётом каждого подхода и дневником питания. Без осуждения — только ты и то, что подходит тебе.",
@@ -572,7 +579,7 @@ planT:"Как <em>присоединиться</em>",planS:"Структура, 
 pl1:"Отдельная программа",pl1a:"Вся программа открывается сразу",pl1b:"Демонстрации упражнений от Софии",pl1c:"Учёт выполнения, веса и повторов",
 pl2:"Ежемесячная подписка",pl2a:"Поэтапное открытие контента",pl2b:"Дневник питания, калькулятор и рецепты",pl2c:"Предложение следующей программы",
 tbd:"Цена: ожидает решения",choose:"Выбрать",
-demoT:"София <em>показывает</em>",demoS:"Оригинальные демо-фрагменты со звуком Софии. Здесь будут настоящие видео.",
+demoT:"София <em>показывает</em>",demoS:"Оригинальные демо-фрагменты Софии с её звуком. Нажми и смотри.",d3:"Демо · присед с подъёмом рук",noAudio:"без звука",
 d1:"Демо · верх тела",d2:"Демо · ягодицы с резинкой и стулом",dNote:"Демо-фрагмент, не полная тренировка. Просмотр не засчитывается как выполнение.",
 hi:"Привет 👋",today:"Тренировка дня",todayW:"Низ тела · дом",
 ex1:"Приседания",ex2:"Ягодичный мост",ex3:"Выпад назад",ex4:"Отведение бедра",progress:"Прогресс тренировки",sample:"Пример данных · нажми на квадрат",
@@ -600,7 +607,7 @@ lgT:"Вход",lgS:"Мы отправим тебе код по SMS",lgS2:"Вве
 demoOnly:"Демо-экран: SMS не отправляется, аккаунт не создаётся.",
 payT:"Запрос ссылки на оплату",payS:"Выбери способ оплаты",payWarn:"Только демо: нет списания, проверки оплаты и активной подписки."},
 
-en:{ribbon:"Private design demo · Sofia's original photos · videos to be embedded later",gymPh:"Gym photo — coming later",poster:"Temporary cover · the original video goes here",
+en:{ribbon:"Private design demo · Sofia's original photos and videos",gymPh:"Gym photo — coming later",poster:"Temporary cover · the original video goes here",
 nav1:"Programs",nav2:"Demos",nav3:"The app",nav4:"FAQ",login:"Log in",
 kicker:"A training platform for women",h1a:"Your room.",h1b:"Your pace.",
 lead:"Sofia Kostina's training programs for home and gym — with her demos, tracking for every set and a nutrition log. No judgement, just you and what works for you.",
@@ -619,7 +626,7 @@ planT:"How to <em>join</em>",planS:"Program structure, pricing and access length
 pl1:"Single program",pl1a:"The whole program unlocks instantly",pl1b:"Exercise demos by Sofia",pl1c:"Track completion, weights and reps",
 pl2:"Monthly membership",pl2a:"A staged path that unlocks step by step",pl2b:"Nutrition log, calculator and recipes",pl2c:"A follow-up program offer",
 tbd:"Price: to be decided",choose:"Choose",
-demoT:"Sofia <em>shows you</em>",demoS:"Original demo clips with Sofia's own audio. The real videos will appear here.",
+demoT:"Sofia <em>shows you</em>",demoS:"Sofia's original demo clips, with her own audio. Tap to play.",d3:"Demo · squat with arm raise",noAudio:"no audio",
 d1:"Demo · upper body",d2:"Demo · glutes with band and chair",dNote:"A demo clip, not a full workout. Watching doesn't count as a completed session.",
 hi:"Hi 👋",today:"Today's workout",todayW:"Lower body · home",
 ex1:"Squat",ex2:"Glute bridge",ex3:"Reverse lunge",ex4:"Hip abduction",progress:"Workout progress",sample:"Sample data · tap the box",
@@ -673,6 +680,15 @@ document.getElementById("filters").onclick=e=>{
   document.querySelectorAll(".prog").forEach(p=>p.classList.toggle("gone",f!=="all"&&!p.dataset.k.split(" ").includes(f)));
 };
 
+// demo videos: one plays at a time, native controls after start
+document.querySelectorAll(".vid").forEach(w=>{
+  const v=w.querySelector("video");
+  w.querySelector(".play").onclick=()=>{
+    document.querySelectorAll(".vid video").forEach(o=>{if(o!==v)o.pause()});
+    w.classList.add("playing"); v.controls=true; v.play();
+  };
+  v.addEventListener("play",()=>document.querySelectorAll(".vid video").forEach(o=>{if(o!==v)o.pause()}));
+});
 // phone tabs
 document.querySelector(".tabbar").onclick=e=>{
   const b=e.target.closest("button"); if(!b) return;
