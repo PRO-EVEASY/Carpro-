@@ -1,0 +1,712 @@
+<!doctype html>
+<html lang="he" dir="rtl" data-theme="lime">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SOFIA DIGITAL</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#111111; --bg2:#1a1a1a; --card:#2B2B2B; --line:#3a3a3a;
+  --ink:#F5F5F3; --muted:#D9D9D6; --dim:#9a9a96;
+  --acc:#CFFF4D; --acc2:#7BAF2E; --on-acc:#111111;
+  --glow:rgba(207,255,77,.18);
+  --r:22px;
+}
+[data-theme="pink"]{
+  --bg:#1F1F1F; --bg2:#261a20; --card:#33212a; --line:#4a2c3a;
+  --ink:#FDEFF5; --muted:#F7B9D3; --dim:#c99aae;
+  --acc:#D84C8C; --acc2:#7A1E3D; --on-acc:#FDEFF5;
+  --glow:rgba(216,76,140,.22);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:Rubik,system-ui,-apple-system,"Segoe UI",Arial,sans-serif;line-height:1.55;overflow-x:hidden;transition:background .4s,color .4s}
+a{color:inherit;text-decoration:none}
+button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+.wrap{max-width:1180px;margin:0 auto;padding:0 16px}
+@media(min-width:720px){.wrap{padding:0 32px}}
+
+/* demo ribbon */
+.ribbon{background:var(--acc);color:var(--on-acc);font-size:13px;font-weight:500;text-align:center;padding:7px 16px}
+
+/* nav */
+nav{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:12px;height:64px}
+.logo{font-weight:900;letter-spacing:.14em;font-size:18px;direction:ltr;white-space:nowrap}
+.logo b{color:var(--acc)}
+.navlinks{display:none;gap:22px;margin-inline-start:28px;font-size:15px;color:var(--muted)}
+.navlinks a:hover{color:var(--acc)}
+@media(min-width:960px){.navlinks{display:flex}}
+.spacer{flex:1}
+.seg{display:flex;border:1px solid var(--line);border-radius:999px;padding:3px;gap:2px;direction:ltr}
+.seg button{padding:5px 10px;border-radius:999px;font-size:13px;font-weight:500;color:var(--dim)}
+.seg button.on{background:var(--acc);color:var(--on-acc)}
+.swatch{width:14px;height:14px;border-radius:50%;display:inline-block;vertical-align:-2px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:14px 24px;border-radius:999px;font-weight:700;font-size:16px;transition:transform .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn-acc{background:var(--acc);color:var(--on-acc);box-shadow:0 10px 40px var(--glow)}
+.btn-ghost{border:1.5px solid var(--line);color:var(--ink)}
+.btn-ghost:hover{border-color:var(--acc)}
+.btn-sm{padding:9px 16px;font-size:14px}
+.hide-sm{display:none}
+@media(max-width:480px){nav .wrap{gap:6px}.logo{font-size:14px;letter-spacing:.06em}.seg button{padding:4px 7px;font-size:12px}.swatch{width:12px;height:12px}}
+@media(min-width:600px){.hide-sm{display:inline-flex}}
+
+/* hero */
+.hero{position:relative;padding:56px 0 40px;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:-30% -10% auto auto;width:70vw;height:70vw;background:radial-gradient(circle,var(--glow),transparent 65%);pointer-events:none}
+.hero .wrap{display:grid;gap:40px;align-items:center}
+@media(min-width:900px){.hero .wrap{grid-template-columns:1.1fr .9fr}.hero{padding:90px 0 70px}}
+.kicker{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:var(--acc);border:1px solid var(--line);padding:6px 14px;border-radius:999px}
+.kicker i{width:7px;height:7px;border-radius:50%;background:var(--acc);animation:pulse 1.6s infinite}
+@keyframes pulse{50%{opacity:.25}}
+h1{font-size:clamp(42px,8vw,88px);line-height:.98;font-weight:900;letter-spacing:-.02em;margin:22px 0 20px}
+h1 em{font-style:normal;color:var(--acc);display:block}
+.lead{font-size:clamp(17px,2vw,20px);color:var(--muted);max-width:34ch}
+.ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:28px}
+.chip{font-size:13px;padding:6px 12px;border-radius:999px;background:var(--card);color:var(--muted)}
+
+/* photo placeholder */
+.ph{position:relative;border-radius:var(--r);overflow:hidden;background:
+  repeating-linear-gradient(135deg,transparent 0 18px,color-mix(in srgb,var(--acc) 7%,transparent) 18px 19px),
+  linear-gradient(160deg,var(--card),var(--bg2));border:1px solid var(--line);display:flex;align-items:flex-end}
+.ph .cap{position:relative;z-index:1;margin:16px;padding:10px 14px;border-radius:14px;background:color-mix(in srgb,var(--bg) 78%,transparent);backdrop-filter:blur(6px);font-size:13px;color:var(--muted);display:flex;gap:10px;align-items:center}
+.ph .cap svg{flex:none;color:var(--acc)}
+.ph .big{position:absolute;inset:0;display:grid;place-items:center;font-weight:900;font-size:clamp(70px,14vw,150px);letter-spacing:-.04em;color:color-mix(in srgb,var(--acc) 14%,transparent);direction:ltr;user-select:none}
+.hero-ph{aspect-ratio:4/5;transform:rotate(-2deg);box-shadow:0 30px 80px rgba(0,0,0,.5)}
+[dir="ltr"] .hero-ph{transform:rotate(2deg)}
+.hero-side{position:relative}
+.float{position:absolute;background:var(--acc);color:var(--on-acc);border-radius:18px;padding:12px 16px;font-weight:700;font-size:14px;box-shadow:0 14px 40px rgba(0,0,0,.4)}
+.float small{display:block;font-weight:400;font-size:12px;opacity:.75}
+.f1{bottom:12%;inset-inline-start:-14px}
+.f2{top:8%;inset-inline-end:-10px;background:var(--ink);color:var(--bg)}
+
+/* marquee */
+.marq{border-block:1px solid var(--line);overflow:hidden;padding:18px 0;background:var(--bg2)}
+.marq .track{display:flex;gap:42px;width:max-content;animation:scroll 28s linear infinite;font-weight:900;font-size:clamp(22px,3.5vw,38px);text-transform:uppercase;letter-spacing:.02em}
+.marq span{display:flex;align-items:center;gap:42px;white-space:nowrap}
+.marq span::after{content:"✦";color:var(--acc);font-size:.7em}
+@keyframes scroll{to{transform:translateX(-50%)}}
+[dir="rtl"] .marq .track{animation-name:scrollr}
+@keyframes scrollr{to{transform:translateX(50%)}}
+
+section{padding:72px 0}
+@media(min-width:900px){section{padding:110px 0}}
+.sh{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:18px;margin-bottom:40px}
+h2{font-size:clamp(32px,5vw,56px);line-height:1.02;font-weight:900;letter-spacing:-.015em;max-width:16ch}
+h2 em{font-style:normal;color:var(--acc)}
+.sub{color:var(--muted);max-width:44ch}
+
+/* programs */
+.grid4{display:grid;gap:16px}
+@media(min-width:640px){.grid4{grid-template-columns:1fr 1fr}}
+@media(min-width:1040px){.grid4{grid-template-columns:repeat(4,1fr)}}
+.prog{background:var(--card);border-radius:var(--r);padding:22px;display:flex;flex-direction:column;gap:14px;border:1px solid transparent;transition:border-color .25s,transform .25s}
+.prog:hover{border-color:var(--acc);transform:translateY(-4px)}
+.prog .ph{aspect-ratio:1/1;border-radius:16px}
+.prog .ph .big{font-size:64px}
+.tags{display:flex;gap:6px;flex-wrap:wrap}
+.tag{font-size:12px;padding:4px 10px;border-radius:999px;border:1px solid var(--line);color:var(--muted)}
+.tag.a{background:var(--acc);color:var(--on-acc);border-color:var(--acc)}
+.prog h3{font-size:21px;line-height:1.2}
+.prog p{font-size:14px;color:var(--dim);flex:1}
+.prog .foot{display:flex;justify-content:space-between;align-items:center;font-size:13px;color:var(--dim);border-top:1px solid var(--line);padding-top:12px}
+.prog .foot b{color:var(--acc)}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:22px}
+.filters button{padding:8px 16px;border-radius:999px;border:1px solid var(--line);font-size:14px;color:var(--muted)}
+.filters button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.prog.gone{display:none}
+
+/* plans */
+.plans{display:grid;gap:16px}
+@media(min-width:820px){.plans{grid-template-columns:1fr 1fr}}
+.plan{border-radius:var(--r);padding:30px;border:1px solid var(--line);background:var(--bg2);position:relative;overflow:hidden}
+.plan.hot{background:var(--acc);color:var(--on-acc);border-color:var(--acc)}
+.plan.hot .muted, .plan.hot li::before{color:var(--on-acc);opacity:.8}
+.plan h3{font-size:28px;font-weight:900}
+.plan .price{font-size:15px;margin:10px 0 20px;padding:8px 14px;border-radius:12px;display:inline-block;border:1.5px dashed currentColor;opacity:.85}
+.plan ul{list-style:none;display:grid;gap:10px;margin-bottom:26px}
+.plan li{display:flex;gap:10px}
+.plan li::before{content:"✓";font-weight:900;color:var(--acc)}
+.plan.hot .btn{background:var(--on-acc);color:var(--acc)}
+.muted{color:var(--dim);font-size:14px}
+
+/* demos */
+.demos{display:grid;gap:16px}
+@media(min-width:820px){.demos{grid-template-columns:1fr 1fr}}
+.demo{border-radius:var(--r);overflow:hidden;background:var(--card)}
+.demo .ph{aspect-ratio:9/12;border-radius:0;border:0}
+@media(min-width:820px){.demo .ph{aspect-ratio:4/4}}
+.play{position:absolute;inset:0;display:grid;place-items:center;z-index:1}
+.play span{width:78px;height:78px;border-radius:50%;background:var(--acc);display:grid;place-items:center;box-shadow:0 0 0 14px var(--glow);transition:transform .2s}
+.demo:hover .play span{transform:scale(1.08)}
+.play svg{color:var(--on-acc);margin-inline-start:4px}
+[dir="rtl"] .play svg{transform:scaleX(-1);margin-inline-start:0;margin-inline-end:4px}
+.dur{position:absolute;top:14px;inset-inline-end:14px;z-index:1;background:var(--bg);padding:4px 10px;border-radius:999px;font-size:13px;font-weight:700;direction:ltr}
+.demo .body{padding:20px 22px}
+.demo h3{font-size:20px}
+.note{font-size:13px;color:var(--dim);margin-top:6px}
+
+/* app preview */
+.app{display:grid;gap:40px;align-items:center}
+@media(min-width:900px){.app{grid-template-columns:.9fr 1.1fr}}
+.phone{width:min(330px,100%);margin:0 auto;aspect-ratio:9/18.5;border-radius:44px;background:#000;padding:12px;box-shadow:0 40px 100px rgba(0,0,0,.55),0 0 0 2px var(--line)}
+.screen{height:100%;border-radius:34px;background:var(--bg);overflow:hidden;display:flex;flex-direction:column}
+.notch{height:26px;display:flex;justify-content:center;padding-top:8px}
+.notch i{width:90px;height:20px;border-radius:12px;background:#000}
+.scr-head{padding:10px 18px 6px;display:flex;justify-content:space-between;align-items:center}
+.scr-head b{font-size:18px}
+.avatar{width:32px;height:32px;border-radius:50%;background:var(--acc);color:var(--on-acc);display:grid;place-items:center;font-weight:900;font-size:14px}
+.pane{flex:1;padding:8px 16px;display:none;flex-direction:column;gap:10px;overflow:hidden}
+.pane.on{display:flex}
+.box{background:var(--card);border-radius:16px;padding:12px 14px}
+.box small{color:var(--dim);font-size:11px;display:block}
+.row{display:flex;justify-content:space-between;align-items:center;font-size:13px;padding:7px 0;border-bottom:1px solid var(--line)}
+.row:last-child{border:0}
+.row .n{direction:ltr;font-weight:700;font-variant-numeric:tabular-nums}
+.ck{width:20px;height:20px;border-radius:6px;border:1.5px solid var(--line);display:grid;place-items:center;font-size:12px}
+.ck.y{background:var(--acc);border-color:var(--acc);color:var(--on-acc)}
+.bar{height:8px;border-radius:9px;background:var(--line);overflow:hidden;margin:5px 0 2px}
+.bar i{display:block;height:100%;background:var(--acc);border-radius:9px}
+.ring{width:130px;height:130px;margin:8px auto;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--acc) 0 0,var(--line) 0);position:relative}
+.ring::after{content:"";position:absolute;inset:10px;border-radius:50%;background:var(--card)}
+.ring b{position:relative;z-index:1;font-size:28px;direction:ltr}
+.tabbar{display:flex;justify-content:space-around;border-top:1px solid var(--line);padding:10px 6px 16px}
+.tabbar button{font-size:11px;color:var(--dim);display:flex;flex-direction:column;align-items:center;gap:3px}
+.tabbar button i{width:22px;height:22px;border-radius:8px;border:1.5px solid currentColor}
+.tabbar button.on{color:var(--acc)}
+.tabbar button.on i{background:var(--acc)}
+.feat{display:grid;gap:12px}
+@media(min-width:560px){.feat{grid-template-columns:1fr 1fr}}
+.feat div{border:1px solid var(--line);border-radius:18px;padding:18px}
+.feat b{display:block;margin-bottom:4px}
+.feat span{font-size:14px;color:var(--dim)}
+.feat .k{font-size:22px;margin-bottom:8px;display:block}
+
+/* moment */
+.moment{border-radius:32px;padding:clamp(28px,5vw,64px);background:linear-gradient(135deg,var(--acc2),var(--bg2));display:grid;gap:30px;align-items:center;position:relative;overflow:hidden}
+@media(min-width:820px){.moment{grid-template-columns:1.2fr .8fr}}
+.moment h2{color:var(--ink)}
+.breath{width:min(260px,70vw);aspect-ratio:1;margin:0 auto;border-radius:50%;border:2px solid var(--acc);display:grid;place-items:center;position:relative}
+.breath::before{content:"";position:absolute;inset:16%;border-radius:50%;background:var(--acc);opacity:.85;animation:breathe 8s ease-in-out infinite}
+@keyframes breathe{0%,100%{transform:scale(.55)}50%{transform:scale(1)}}
+.breath b{position:relative;z-index:1;font-size:40px;font-weight:900;color:var(--on-acc);direction:ltr}
+
+/* steps */
+.steps{display:grid;gap:16px;counter-reset:s}
+@media(min-width:820px){.steps{grid-template-columns:repeat(4,1fr)}}
+.step{padding:24px;border-radius:var(--r);background:var(--card);counter-increment:s}
+.step::before{content:"0" counter(s);display:block;font-size:44px;font-weight:900;color:var(--acc);line-height:1;margin-bottom:14px;direction:ltr;text-align:start}
+.step b{display:block;font-size:18px;margin-bottom:6px}
+.step span{color:var(--dim);font-size:14px}
+
+/* faq */
+details{border-bottom:1px solid var(--line);padding:20px 0}
+summary{font-size:clamp(17px,2vw,21px);font-weight:700;cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:16px}
+summary::after{content:"+";color:var(--acc);font-size:28px;line-height:1;transition:transform .25s}
+details[open] summary::after{transform:rotate(45deg)}
+details p{color:var(--muted);margin-top:10px;max-width:70ch}
+
+/* cta / footer */
+.final{text-align:center;padding:90px 0}
+.final h2{margin:0 auto 20px;max-width:18ch}
+.final .ctas{justify-content:center}
+footer{border-top:1px solid var(--line);padding:36px 0;font-size:14px;color:var(--dim)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:16px 28px;justify-content:space-between;align-items:center}
+footer a:hover{color:var(--acc)}
+
+/* modal */
+.modal{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.65);backdrop-filter:blur(6px);display:none;place-items:center;padding:16px}
+.modal.on{display:grid}
+.sheet{width:min(420px,100%);background:var(--bg2);border:1px solid var(--line);border-radius:28px;padding:28px}
+.sheet h3{font-size:24px;font-weight:900;margin-bottom:6px}
+.sheet input{width:100%;margin:18px 0 12px;padding:15px 18px;border-radius:16px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font:inherit;font-size:18px;direction:ltr;text-align:left;letter-spacing:.06em}
+.sheet input:focus{outline:none;border-color:var(--acc)}
+.sheet .btn{width:100%}
+.sheet .x{float:inline-end;font-size:24px;color:var(--dim);line-height:1}
+.warn{margin-top:14px;font-size:12px;color:var(--dim);background:var(--card);padding:10px 12px;border-radius:12px}
+
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .8s,transform .8s}
+.reveal.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<div class="ribbon" data-i="ribbon"></div>
+
+<nav>
+  <div class="wrap">
+    <a href="#top" class="logo">SOFIA<b>.</b>DIGITAL</a>
+    <div class="navlinks">
+      <a href="#programs" data-i="nav1"></a>
+      <a href="#demos" data-i="nav2"></a>
+      <a href="#app" data-i="nav3"></a>
+      <a href="#faq" data-i="nav4"></a>
+    </div>
+    <div class="spacer"></div>
+    <div class="seg" id="themeSeg" aria-label="theme">
+      <button data-t="lime" class="on" title="Lime"><span class="swatch" style="background:#CFFF4D;box-shadow:0 0 0 2px #111"></span></button>
+      <button data-t="pink" title="Pink"><span class="swatch" style="background:#D84C8C;box-shadow:0 0 0 2px #7A1E3D"></span></button>
+    </div>
+    <div class="seg" id="langSeg">
+      <button data-l="he" class="on">עב</button>
+      <button data-l="ru">RU</button>
+      <button data-l="en">EN</button>
+    </div>
+    <button class="btn btn-acc btn-sm hide-sm" data-open="login" data-i="login"></button>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="wrap">
+    <div>
+      <span class="kicker"><i></i><span data-i="kicker"></span></span>
+      <h1><span data-i="h1a"></span><em data-i="h1b"></em></h1>
+      <p class="lead" data-i="lead"></p>
+      <div class="ctas">
+        <a href="#programs" class="btn btn-acc" data-i="cta1"></a>
+        <a href="#demos" class="btn btn-ghost" data-i="cta2"></a>
+      </div>
+      <div class="chips">
+        <span class="chip">Android</span><span class="chip">iPhone</span>
+        <span class="chip">עברית · Русский · English</span>
+      </div>
+    </div>
+    <div class="hero-side">
+      <div class="ph hero-ph">
+        <div class="big">SOFIA</div>
+        <div class="cap"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="3"/><circle cx="12" cy="12" r="3.5"/></svg><span data-i="phHero"></span></div>
+      </div>
+      <div class="float f1"><span data-i="f1"></span><small data-i="f1s"></small></div>
+      <div class="float f2"><span data-i="f2"></span><small data-i="f2s"></small></div>
+    </div>
+  </div>
+</header>
+
+<div class="marq" aria-hidden="true"><div class="track" id="marq"></div></div>
+
+<section id="programs">
+  <div class="wrap">
+    <div class="sh reveal">
+      <h2 data-i="progT"></h2>
+      <p class="sub" data-i="progS"></p>
+    </div>
+    <div class="filters reveal" id="filters">
+      <button class="on" data-f="all" data-i="fAll"></button>
+      <button data-f="home" data-i="fHome"></button>
+      <button data-f="gym" data-i="fGym"></button>
+      <button data-f="beg" data-i="fBeg"></button>
+      <button data-f="adv" data-i="fAdv"></button>
+    </div>
+    <div class="grid4">
+      <article class="prog reveal" data-k="home beg">
+        <div class="ph"><div class="big">01</div></div>
+        <div class="tags"><span class="tag a" data-i="tHome"></span><span class="tag" data-i="tBeg"></span></div>
+        <h3 data-i="p1"></h3><p data-i="p1d"></p>
+        <div class="foot"><span data-i="price"></span><b>→</b></div>
+      </article>
+      <article class="prog reveal" data-k="home adv">
+        <div class="ph"><div class="big">02</div></div>
+        <div class="tags"><span class="tag a" data-i="tHome"></span><span class="tag" data-i="tAdv"></span></div>
+        <h3 data-i="p2"></h3><p data-i="p2d"></p>
+        <div class="foot"><span data-i="price"></span><b>→</b></div>
+      </article>
+      <article class="prog reveal" data-k="gym beg adv">
+        <div class="ph"><div class="big">03</div></div>
+        <div class="tags"><span class="tag a" data-i="tGym"></span><span class="tag" data-i="tGlute"></span></div>
+        <h3 data-i="p3"></h3><p data-i="p3d"></p>
+        <div class="foot"><span data-i="price"></span><b>→</b></div>
+      </article>
+      <article class="prog reveal" data-k="gym adv">
+        <div class="ph"><div class="big">04</div></div>
+        <div class="tags"><span class="tag a" data-i="tGym"></span><span class="tag" data-i="tShoulder"></span></div>
+        <h3 data-i="p4"></h3><p data-i="p4d"></p>
+        <div class="foot"><span data-i="price"></span><b>→</b></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="wrap">
+    <div class="sh reveal"><h2 data-i="planT"></h2><p class="sub" data-i="planS"></p></div>
+    <div class="plans">
+      <div class="plan reveal">
+        <h3 data-i="pl1"></h3>
+        <div class="price" data-i="tbd"></div>
+        <ul><li data-i="pl1a"></li><li data-i="pl1b"></li><li data-i="pl1c"></li></ul>
+        <button class="btn btn-ghost" data-open="pay" data-i="choose"></button>
+      </div>
+      <div class="plan hot reveal">
+        <h3 data-i="pl2"></h3>
+        <div class="price" data-i="tbd"></div>
+        <ul><li data-i="pl2a"></li><li data-i="pl2b"></li><li data-i="pl2c"></li></ul>
+        <button class="btn" data-open="pay" data-i="choose"></button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="demos" style="background:var(--bg2)">
+  <div class="wrap">
+    <div class="sh reveal"><h2 data-i="demoT"></h2><p class="sub" data-i="demoS"></p></div>
+    <div class="demos">
+      <div class="demo reveal">
+        <div class="ph"><div class="big">UPPER</div><span class="dur">0:34</span><div class="play"><span><svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span></div></div>
+        <div class="body"><h3 data-i="d1"></h3><p class="note" data-i="dNote"></p></div>
+      </div>
+      <div class="demo reveal">
+        <div class="ph"><div class="big">GLUTES</div><span class="dur">0:25</span><div class="play"><span><svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span></div></div>
+        <div class="body"><h3 data-i="d2"></h3><p class="note" data-i="dNote"></p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="app">
+  <div class="wrap app">
+    <div class="phone reveal">
+      <div class="screen">
+        <div class="notch"><i></i></div>
+        <div class="scr-head"><b data-i="hi"></b><span class="avatar">S</span></div>
+
+        <div class="pane on" data-p="train">
+          <div class="box"><small data-i="today"></small><b data-i="todayW"></b></div>
+          <div class="box">
+            <div class="row"><span data-i="ex1"></span><span class="n">3×12 · 20kg</span><span class="ck y">✓</span></div>
+            <div class="row"><span data-i="ex2"></span><span class="n">3×15</span><span class="ck y">✓</span></div>
+            <div class="row"><span data-i="ex3"></span><span class="n">4×10 · 6kg</span><span class="ck" id="ck3"></span></div>
+            <div class="row"><span data-i="ex4"></span><span class="n">3×12</span><span class="ck"></span></div>
+          </div>
+          <div class="box"><small data-i="progress"></small><div class="bar"><i id="pbar" style="width:50%"></i></div><small class="n" id="ptxt" style="direction:ltr;text-align:end">2 / 4</small></div>
+          <small class="muted" style="text-align:center" data-i="sample"></small>
+        </div>
+
+        <div class="pane" data-p="food">
+          <div class="box"><small data-i="macroT"></small>
+            <div style="margin-top:8px"><div class="row" style="border:0;padding:0"><span data-i="prot"></span><span class="n">— / —</span></div><div class="bar"><i style="width:0%"></i></div></div>
+            <div><div class="row" style="border:0;padding:0"><span data-i="carb"></span><span class="n">— / —</span></div><div class="bar"><i style="width:0%"></i></div></div>
+            <div><div class="row" style="border:0;padding:0"><span data-i="fat"></span><span class="n">— / —</span></div><div class="bar"><i style="width:0%"></i></div></div>
+          </div>
+          <div class="box"><small data-i="goalsT"></small><b data-i="goalsD" style="font-size:14px;font-weight:500"></b></div>
+          <div class="box"><small data-i="recipesT"></small><b data-i="recipesD" style="font-size:14px;font-weight:500"></b></div>
+        </div>
+
+        <div class="pane" data-p="moment">
+          <div class="box" style="text-align:center">
+            <small data-i="momT"></small>
+            <div class="ring" id="ring"><b id="ringT">3:00</b></div>
+            <p style="font-size:13px;color:var(--muted)" data-i="momD"></p>
+            <button class="btn btn-acc btn-sm" style="margin-top:10px" id="momBtn" data-i="start"></button>
+          </div>
+        </div>
+
+        <div class="tabbar">
+          <button class="on" data-tab="train"><i></i><span data-i="tab1"></span></button>
+          <button data-tab="food"><i></i><span data-i="tab2"></span></button>
+          <button data-tab="moment"><i></i><span data-i="tab3"></span></button>
+        </div>
+      </div>
+    </div>
+    <div>
+      <div class="sh reveal" style="margin-bottom:28px"><h2 data-i="appT"></h2><p class="sub" data-i="appS"></p></div>
+      <div class="feat reveal">
+        <div><span class="k">✓</span><b data-i="ft1"></b><span data-i="ft1d"></span></div>
+        <div><span class="k">◐</span><b data-i="ft2"></b><span data-i="ft2d"></span></div>
+        <div><span class="k">⏰</span><b data-i="ft3"></b><span data-i="ft3d"></span></div>
+        <div><span class="k">✦</span><b data-i="ft4"></b><span data-i="ft4d"></span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="wrap">
+    <div class="moment reveal">
+      <div>
+        <span class="kicker" style="border-color:rgba(255,255,255,.25)"><i></i><span>evening · 180s</span></span>
+        <h2 style="margin:18px 0 14px" data-i="momT"></h2>
+        <p class="sub" style="color:var(--ink);opacity:.85" data-i="momD"></p>
+      </div>
+      <div class="breath"><b>3:00</b></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="sh reveal"><h2 data-i="howT"></h2></div>
+    <div class="steps">
+      <div class="step reveal"><b data-i="s1"></b><span data-i="s1d"></span></div>
+      <div class="step reveal"><b data-i="s2"></b><span data-i="s2d"></span></div>
+      <div class="step reveal"><b data-i="s3"></b><span data-i="s3d"></span></div>
+      <div class="step reveal"><b data-i="s4"></b><span data-i="s4d"></span></div>
+    </div>
+  </div>
+</section>
+
+<section id="faq" style="background:var(--bg2)">
+  <div class="wrap" style="max-width:880px">
+    <div class="sh reveal"><h2 data-i="faqT"></h2></div>
+    <details class="reveal"><summary data-i="q1"></summary><p data-i="a1"></p></details>
+    <details class="reveal"><summary data-i="q2"></summary><p data-i="a2"></p></details>
+    <details class="reveal"><summary data-i="q3"></summary><p data-i="a3"></p></details>
+    <details class="reveal"><summary data-i="q4"></summary><p data-i="a4"></p></details>
+  </div>
+</section>
+
+<div class="final wrap reveal">
+  <h2 data-i="finT"></h2>
+  <div class="ctas">
+    <button class="btn btn-acc" data-open="login" data-i="login"></button>
+    <a class="btn btn-ghost" href="https://wa.me/972502537201" target="_blank" rel="noopener" data-i="wa"></a>
+  </div>
+</div>
+
+<footer>
+  <div class="wrap">
+    <span class="logo">SOFIA<b>.</b>DIGITAL</span>
+    <span><a href="https://wa.me/972502537201" target="_blank" rel="noopener" data-i="support"></a> · <a href="#" data-i="privacy"></a></span>
+    <span data-i="foot"></span>
+  </div>
+</footer>
+
+<div class="modal" id="m-login"><div class="sheet">
+  <button class="x" data-close>×</button>
+  <h3 data-i="lgT"></h3><p class="muted" data-i="lgS" id="lgS"></p>
+  <input id="lgIn" inputmode="tel" placeholder="+972 5X XXX XXXX">
+  <button class="btn btn-acc" id="lgBtn" data-i="lgBtn"></button>
+  <div class="warn" data-i="demoOnly"></div>
+</div></div>
+
+<div class="modal" id="m-pay"><div class="sheet">
+  <button class="x" data-close>×</button>
+  <h3 data-i="payT"></h3><p class="muted" data-i="payS"></p>
+  <div style="display:grid;gap:10px;margin-top:18px">
+    <button class="btn btn-ghost">bit</button>
+    <button class="btn btn-ghost">PayBox</button>
+  </div>
+  <div class="warn" data-i="payWarn"></div>
+</div></div>
+
+<script>
+const T={
+he:{ribbon:"טיוטת עיצוב פרטית להדגמה · המקומות המסומנים מיועדים לצילומים ולסרטונים המקוריים של סופיה",
+nav1:"תוכניות",nav2:"הדגמות",nav3:"האפליקציה",nav4:"שאלות",login:"כניסה",
+kicker:"פלטפורמת אימונים לנשים",h1a:"החדר שלך.",h1b:"הקצב שלך.",
+lead:"תוכניות אימון של סופיה קוסטינה לבית ולחדר הכושר — עם הדגמות שלה, מעקב אחרי כל סט ויומן תזונה. בלי שיפוטיות, רק את ומה שמתאים לך.",
+cta1:"לבחירת תוכנית",cta2:"לצפייה בהדגמה",phHero:"צילום במה מקורי של סופיה — יוצב כאן",
+f1:"מעקב סטים",f1s:"משקל · חזרות · השלמה",f2:"עב · RU · EN",f2s:"שלוש שפות",
+marq:["בית","חדר כושר","מתחילות","מתקדמות","ישבן","כתפיים","תזונה","רגע בשבילך"],
+progT:"תבחרי את <em>המגרש</em> שלך",progS:"בבית או בחדר הכושר, מהאימון הראשון ועד המשקל הבא. כל תוכנית בנויה סביב הדגמות של סופיה.",
+fAll:"הכול",fHome:"בית",fGym:"חדר כושר",fBeg:"מתחילות",fAdv:"מתקדמות",
+tHome:"בית",tGym:"חדר כושר",tBeg:"מתחילות",tAdv:"מתקדמות",tGlute:"דגש ישבן",tShoulder:"דגש כתפיים",
+p1:"מתחילות בבית",p1d:"נכנסות לתנועה עם ציוד מינימלי ובקצב שמתאים לך.",
+p2:"מתקדמות בבית",p2d:"יותר עומס, יותר אתגר — בלי לצאת מהסלון.",
+p3:"ישבן בחדר הכושר",p3d:"תוכנית עם דגש על פלג הגוף התחתון, צעד אחר צעד.",
+p4:"כתפיים ופלג עליון",p4d:"דגש על כתפיים, גב וזרועות למתאמנות מתקדמות.",
+price:"מחיר ייקבע בקרוב",
+planT:"איך <em>מצטרפות</em>",planS:"מבנה התוכניות, המחירים ומשך הגישה עדיין בהחלטה — זו הדגמה של שני המסלולים.",
+pl1:"תוכנית בודדת",pl1a:"פתיחה מיידית של כל התוכנית",pl1b:"הדגמות תרגילים של סופיה",pl1c:"מעקב השלמות, משקלים וחזרות",
+pl2:"מנוי חודשי",pl2a:"מסלול מדורג שנפתח שלב אחר שלב",pl2b:"יומן תזונה, מחשבון ומתכונים",pl2c:"הצעת תוכנית המשך",
+tbd:"מחיר: ממתין להחלטה",choose:"לבחירה",
+demoT:"סופיה <em>מדגימה</em>",demoS:"קטעי הדגמה מקוריים עם האודיו של סופיה. כאן יוצגו הסרטונים האמיתיים.",
+d1:"הדגמה · פלג גוף עליון",d2:"הדגמה · ישבן עם גומייה וכיסא",dNote:"קטע הדגמה, לא אימון מלא. צפייה אינה נחשבת השלמת אימון.",
+hi:"היי 👋",today:"האימון של היום",todayW:"פלג גוף תחתון · בית",
+ex1:"סקוואט",ex2:"גשר ישבן",ex3:"לאנג׳ אחורי",ex4:"הרחקת ירך",progress:"התקדמות האימון",sample:"נתונים לדוגמה · לחצי על הריבוע",
+macroT:"יומן היום",prot:"חלבון",carb:"פחמימות",fat:"שומן",
+goalsT:"יעדים",goalsD:"היעדים מוזנים ידנית על ידך",recipesT:"מתכונים ומדריך",recipesD:"התוכן המקורי של סופיה — בהכנה",
+momT:"רגע בשבילך",momD:"שלוש דקות של תנועה ונשימה, בקצב שלך.",start:"להתחיל",pause:"להשהות",
+tab1:"אימון",tab2:"תזונה",tab3:"רגע בשבילך",
+appT:"הכול <em>בכיס</em> שלך",appS:"אפליקציה ל-Android ול-iPhone שמלווה אותך מהסט הראשון ועד הארוחה הבאה.",
+ft1:"יומן כוח",ft1d:"סימון השלמה, משקל וחזרות לכל תרגיל.",
+ft2:"יומן תזונה",ft2d:"חלבון, פחמימות ושומן, ומחשבון מנות.",
+ft3:"תזכורות",ft3d:"רק אם ביקשת. אפשר לכבות בכל רגע.",
+ft4:"תמיכה ב-WhatsApp",ft4d:"שאלה טכנית? כותבים ומקבלים מענה.",
+howT:"ארבעה <em>צעדים</em>",
+s1:"כניסה עם טלפון",s1d:"מספר טלפון וקוד SMS. בלי סיסמאות.",
+s2:"בוחרות תוכנית",s2d:"בית או חדר כושר, תוכנית בודדת או מנוי.",
+s3:"מתאמנות ועוקבות",s3d:"הדגמה, סט, סימון. וחוזר חלילה.",
+s4:"ממשיכות הלאה",s4d:"סיימת? מחכה לך הצעה לתוכנית המשך.",
+faqT:"שאלות <em>קצרות</em>",
+q1:"על אילו מכשירים זה עובד?",a1:"האפליקציה מיועדת ל-Android ול-iPhone, בעברית, ברוסית ובאנגלית.",
+q2:"מה ההבדל בין תוכנית בודדת למנוי?",a2:"תוכנית בודדת נפתחת מיד במלואה. במנוי התוכן נפתח במסלול מדורג. המחירים ומשך הגישה ייקבעו בהמשך.",
+q3:"האם אקבל התראות?",a3:"רק אם תאשרי. תזכורות הן בהסכמה בלבד וניתנות לכיבוי.",
+q4:"מאיפה מגיע תוכן התזונה?",a4:"המתכונים והמדריך יהיו התוכן המקורי של סופיה. בשלב זה הם עדיין בהכנה.",
+finT:"מוכנה <em>להתחיל?</em>",wa:"תמיכה ב-WhatsApp",support:"תמיכה טכנית",privacy:"מדיניות פרטיות",foot:"הדגמה פרטית · ללא חיוב",
+lgT:"כניסה",lgS:"נשלח לך קוד בהודעת SMS",lgS2:"הזיני את הקוד שקיבלת",lgBtn:"שליחת קוד",lgBtn2:"אישור",lgOk:"נכנסת! (הדגמה)",
+demoOnly:"מסך הדגמה: לא נשלחת הודעת SMS ולא נוצר חשבון.",
+payT:"בקשת קישור תשלום",payS:"בחרי אמצעי תשלום",payWarn:"הדגמה בלבד: אין חיוב, אין אימות תשלום ואין מנוי פעיל."},
+
+ru:{ribbon:"Частный демо-макет · отмеченные места — для оригинальных фото и видео Софии",
+nav1:"Программы",nav2:"Демо",nav3:"Приложение",nav4:"Вопросы",login:"Войти",
+kicker:"Платформа тренировок для женщин",h1a:"Твой зал.",h1b:"Твой ритм.",
+lead:"Программы Софии Костиной для дома и зала — с её демонстрациями, учётом каждого подхода и дневником питания. Без осуждения — только ты и то, что подходит тебе.",
+cta1:"Выбрать программу",cta2:"Смотреть демо",phHero:"Здесь будет оригинальное сценическое фото Софии",
+f1:"Учёт подходов",f1s:"вес · повторы · выполнено",f2:"HE · RU · EN",f2s:"три языка",
+marq:["Дом","Зал","Новичкам","Продвинутым","Ягодицы","Плечи","Питание","Момент для себя"],
+progT:"Выбери <em>свою</em> площадку",progS:"Дома или в зале, от первой тренировки до следующего веса. Каждая программа построена вокруг демонстраций Софии.",
+fAll:"Все",fHome:"Дом",fGym:"Зал",fBeg:"Новичкам",fAdv:"Продвинутым",
+tHome:"Дом",tGym:"Зал",tBeg:"Новичкам",tAdv:"Продвинутым",tGlute:"Акцент: ягодицы",tShoulder:"Акцент: плечи",
+p1:"Новичкам дома",p1d:"Начинаем двигаться с минимумом инвентаря и в твоём темпе.",
+p2:"Продвинутым дома",p2d:"Больше нагрузки, больше вызова — не выходя из гостиной.",
+p3:"Ягодицы в зале",p3d:"Программа с акцентом на нижнюю часть тела, шаг за шагом.",
+p4:"Плечи и верх",p4d:"Акцент на плечи, спину и руки для продвинутых.",
+price:"Цена скоро",
+planT:"Как <em>присоединиться</em>",planS:"Структура, цены и срок доступа ещё обсуждаются — это демо двух вариантов.",
+pl1:"Отдельная программа",pl1a:"Вся программа открывается сразу",pl1b:"Демонстрации упражнений от Софии",pl1c:"Учёт выполнения, веса и повторов",
+pl2:"Ежемесячная подписка",pl2a:"Поэтапное открытие контента",pl2b:"Дневник питания, калькулятор и рецепты",pl2c:"Предложение следующей программы",
+tbd:"Цена: ожидает решения",choose:"Выбрать",
+demoT:"София <em>показывает</em>",demoS:"Оригинальные демо-фрагменты со звуком Софии. Здесь будут настоящие видео.",
+d1:"Демо · верх тела",d2:"Демо · ягодицы с резинкой и стулом",dNote:"Демо-фрагмент, не полная тренировка. Просмотр не засчитывается как выполнение.",
+hi:"Привет 👋",today:"Тренировка дня",todayW:"Низ тела · дом",
+ex1:"Приседания",ex2:"Ягодичный мост",ex3:"Выпад назад",ex4:"Отведение бедра",progress:"Прогресс тренировки",sample:"Пример данных · нажми на квадрат",
+macroT:"Дневник за сегодня",prot:"Белки",carb:"Углеводы",fat:"Жиры",
+goalsT:"Цели",goalsD:"Цели вводятся тобой вручную",recipesT:"Рецепты и гид",recipesD:"Оригинальный контент Софии — готовится",
+momT:"Момент для себя",momD:"Три минуты движения и дыхания в твоём темпе.",start:"Начать",pause:"Пауза",
+tab1:"Тренировка",tab2:"Питание",tab3:"Момент",
+appT:"Всё <em>в кармане</em>",appS:"Приложение для Android и iPhone — от первого подхода до следующего приёма пищи.",
+ft1:"Дневник силы",ft1d:"Отметка, вес и повторы для каждого упражнения.",
+ft2:"Дневник питания",ft2d:"Белки, углеводы, жиры и калькулятор порций.",
+ft3:"Напоминания",ft3d:"Только если ты согласна. Отключаются в любой момент.",
+ft4:"Поддержка в WhatsApp",ft4d:"Технический вопрос? Напиши — ответим.",
+howT:"Четыре <em>шага</em>",
+s1:"Вход по телефону",s1d:"Номер и SMS-код. Без паролей.",
+s2:"Выбираешь программу",s2d:"Дом или зал, программа или подписка.",
+s3:"Тренируешься и отмечаешь",s3d:"Демо, подход, отметка. И снова.",
+s4:"Идёшь дальше",s4d:"Закончила? Тебя ждёт предложение следующей программы.",
+faqT:"Коротко о <em>главном</em>",
+q1:"На каких устройствах работает?",a1:"Приложение для Android и iPhone, на иврите, русском и английском.",
+q2:"Чем программа отличается от подписки?",a2:"Отдельная программа открывается сразу полностью. В подписке контент открывается поэтапно. Цены и срок доступа будут определены позже.",
+q3:"Будут ли уведомления?",a3:"Только с твоего согласия. Напоминания можно отключить.",
+q4:"Откуда контент о питании?",a4:"Рецепты и гид — оригинальный контент Софии. Сейчас он в подготовке.",
+finT:"Готова <em>начать?</em>",wa:"Поддержка в WhatsApp",support:"Техподдержка",privacy:"Политика конфиденциальности",foot:"Частное демо · без оплаты",
+lgT:"Вход",lgS:"Мы отправим тебе код по SMS",lgS2:"Введи полученный код",lgBtn:"Отправить код",lgBtn2:"Подтвердить",lgOk:"Готово! (демо)",
+demoOnly:"Демо-экран: SMS не отправляется, аккаунт не создаётся.",
+payT:"Запрос ссылки на оплату",payS:"Выбери способ оплаты",payWarn:"Только демо: нет списания, проверки оплаты и активной подписки."},
+
+en:{ribbon:"Private design demo · marked spots are for Sofia's original photos and videos",
+nav1:"Programs",nav2:"Demos",nav3:"The app",nav4:"FAQ",login:"Log in",
+kicker:"A training platform for women",h1a:"Your room.",h1b:"Your pace.",
+lead:"Sofia Kostina's training programs for home and gym — with her demos, tracking for every set and a nutrition log. No judgement, just you and what works for you.",
+cta1:"Choose a program",cta2:"Watch a demo",phHero:"Sofia's original stage photo goes here",
+f1:"Set tracking",f1s:"weight · reps · done",f2:"HE · RU · EN",f2s:"three languages",
+marq:["Home","Gym","Beginner","Advanced","Glutes","Shoulders","Nutrition","A moment for you"],
+progT:"Pick <em>your</em> arena",progS:"At home or in the gym, from your first session to your next weight. Every program is built around Sofia's demos.",
+fAll:"All",fHome:"Home",fGym:"Gym",fBeg:"Beginner",fAdv:"Advanced",
+tHome:"Home",tGym:"Gym",tBeg:"Beginner",tAdv:"Advanced",tGlute:"Glute focus",tShoulder:"Shoulder focus",
+p1:"Home · Beginner",p1d:"Get moving with minimal gear, at a pace that suits you.",
+p2:"Home · Advanced",p2d:"More load, more challenge — without leaving the living room.",
+p3:"Glutes in the gym",p3d:"A lower-body focused program, step by step.",
+p4:"Shoulders & upper body",p4d:"Shoulders, back and arms for advanced trainees.",
+price:"Price coming soon",
+planT:"How to <em>join</em>",planS:"Program structure, pricing and access length are still being decided — this demos both options.",
+pl1:"Single program",pl1a:"The whole program unlocks instantly",pl1b:"Exercise demos by Sofia",pl1c:"Track completion, weights and reps",
+pl2:"Monthly membership",pl2a:"A staged path that unlocks step by step",pl2b:"Nutrition log, calculator and recipes",pl2c:"A follow-up program offer",
+tbd:"Price: to be decided",choose:"Choose",
+demoT:"Sofia <em>shows you</em>",demoS:"Original demo clips with Sofia's own audio. The real videos will appear here.",
+d1:"Demo · upper body",d2:"Demo · glutes with band and chair",dNote:"A demo clip, not a full workout. Watching doesn't count as a completed session.",
+hi:"Hi 👋",today:"Today's workout",todayW:"Lower body · home",
+ex1:"Squat",ex2:"Glute bridge",ex3:"Reverse lunge",ex4:"Hip abduction",progress:"Workout progress",sample:"Sample data · tap the box",
+macroT:"Today's log",prot:"Protein",carb:"Carbs",fat:"Fat",
+goalsT:"Goals",goalsD:"Goals are entered manually by you",recipesT:"Recipes & guide",recipesD:"Sofia's original content — in preparation",
+momT:"A moment for you",momD:"Three minutes of movement and breath, at your own pace.",start:"Start",pause:"Pause",
+tab1:"Train",tab2:"Food",tab3:"Moment",
+appT:"All <em>in your pocket</em>",appS:"An Android and iPhone app that's with you from the first set to your next meal.",
+ft1:"Strength log",ft1d:"Mark each exercise done, with weight and reps.",
+ft2:"Nutrition log",ft2d:"Protein, carbs and fat, plus a portion calculator.",
+ft3:"Reminders",ft3d:"Only if you ask for them. Turn off any time.",
+ft4:"WhatsApp support",ft4d:"Tech question? Message us and get an answer.",
+howT:"Four <em>steps</em>",
+s1:"Log in with your phone",s1d:"Phone number and SMS code. No passwords.",
+s2:"Pick a program",s2d:"Home or gym, single program or membership.",
+s3:"Train and track",s3d:"Demo, set, tick. Repeat.",
+s4:"Keep going",s4d:"Finished? A follow-up program offer is waiting.",
+faqT:"Quick <em>answers</em>",
+q1:"Which devices does it work on?",a1:"The app is for Android and iPhone, in Hebrew, Russian and English.",
+q2:"Single program vs. membership?",a2:"A single program unlocks in full right away. A membership unlocks content in stages. Pricing and access length will be set later.",
+q3:"Will I get notifications?",a3:"Only if you agree. Reminders are opt-in and can be turned off.",
+q4:"Where does the nutrition content come from?",a4:"Recipes and the guide will be Sofia's original content. They're still in preparation.",
+finT:"Ready to <em>start?</em>",wa:"WhatsApp support",support:"Tech support",privacy:"Privacy policy",foot:"Private demo · no charges",
+lgT:"Log in",lgS:"We'll text you a code",lgS2:"Enter the code you received",lgBtn:"Send code",lgBtn2:"Confirm",lgOk:"You're in! (demo)",
+demoOnly:"Demo screen: no SMS is sent and no account is created.",
+payT:"Request a payment link",payS:"Choose a payment method",payWarn:"Demo only: no charge, no payment verification and no active membership."}
+};
+
+let lang="he", lgStep=0;
+function setLang(l){
+  lang=l; const d=T[l];
+  document.documentElement.lang=l; document.documentElement.dir=l==="he"?"rtl":"ltr";
+  document.querySelectorAll("[data-i]").forEach(e=>{const v=d[e.dataset.i]; if(v!=null) e.innerHTML=v;});
+  const m=d.marq.map(s=>`<span>${s}</span>`).join(""); document.getElementById("marq").innerHTML=m+m;
+  document.querySelectorAll("#langSeg button").forEach(b=>b.classList.toggle("on",b.dataset.l===l));
+  resetLogin(); syncMom();
+  try{localStorage.setItem("sofia-lang",l)}catch(e){}
+}
+function setTheme(t){
+  document.documentElement.dataset.theme=t;
+  document.querySelectorAll("#themeSeg button").forEach(b=>b.classList.toggle("on",b.dataset.t===t));
+  try{localStorage.setItem("sofia-theme",t)}catch(e){}
+}
+document.getElementById("langSeg").onclick=e=>{const b=e.target.closest("button"); if(b) setLang(b.dataset.l)};
+document.getElementById("themeSeg").onclick=e=>{const b=e.target.closest("button"); if(b) setTheme(b.dataset.t)};
+
+// filters
+document.getElementById("filters").onclick=e=>{
+  const b=e.target.closest("button"); if(!b) return; const f=b.dataset.f;
+  document.querySelectorAll("#filters button").forEach(x=>x.classList.toggle("on",x===b));
+  document.querySelectorAll(".prog").forEach(p=>p.classList.toggle("gone",f!=="all"&&!p.dataset.k.split(" ").includes(f)));
+};
+
+// phone tabs
+document.querySelector(".tabbar").onclick=e=>{
+  const b=e.target.closest("button"); if(!b) return;
+  document.querySelectorAll(".tabbar button").forEach(x=>x.classList.toggle("on",x===b));
+  document.querySelectorAll(".pane").forEach(p=>p.classList.toggle("on",p.dataset.p===b.dataset.tab));
+};
+// set ticking
+document.querySelectorAll(".pane[data-p=train] .ck").forEach(c=>c.onclick=()=>{
+  c.classList.toggle("y"); c.textContent=c.classList.contains("y")?"✓":"";
+  const all=document.querySelectorAll(".pane[data-p=train] .ck"), done=[...all].filter(x=>x.classList.contains("y")).length;
+  document.getElementById("pbar").style.width=(done/all.length*100)+"%";
+  document.getElementById("ptxt").textContent=done+" / "+all.length;
+});
+// moment timer (180s)
+let left=180, timer=null;
+function syncMom(){
+  const r=document.getElementById("ring"), pct=(180-left)/180*100;
+  r.style.background=`conic-gradient(var(--acc) 0 ${pct}%, var(--line) ${pct}% 100%)`;
+  document.getElementById("ringT").textContent=Math.floor(left/60)+":"+String(left%60).padStart(2,"0");
+  document.getElementById("momBtn").textContent=T[lang][timer?"pause":"start"];
+}
+document.getElementById("momBtn").onclick=()=>{
+  if(timer){clearInterval(timer);timer=null}
+  else{ if(left<=0) left=180; timer=setInterval(()=>{left--; if(left<=0){clearInterval(timer);timer=null} syncMom()},1000) }
+  syncMom();
+};
+
+// modals
+document.querySelectorAll("[data-open]").forEach(b=>b.onclick=()=>document.getElementById("m-"+b.dataset.open).classList.add("on"));
+document.querySelectorAll(".modal").forEach(m=>m.onclick=e=>{if(e.target===m||e.target.hasAttribute("data-close")){m.classList.remove("on");resetLogin()}});
+function resetLogin(){lgStep=0;const i=document.getElementById("lgIn");i.value="";i.placeholder="+972 5X XXX XXXX";
+  document.getElementById("lgS").textContent=T[lang].lgS;document.getElementById("lgBtn").textContent=T[lang].lgBtn}
+document.getElementById("lgBtn").onclick=()=>{
+  const i=document.getElementById("lgIn"), b=document.getElementById("lgBtn"), s=document.getElementById("lgS");
+  if(lgStep===0){lgStep=1;i.value="";i.placeholder="• • • •";s.textContent=T[lang].lgS2;b.textContent=T[lang].lgBtn2;i.focus()}
+  else{b.textContent=T[lang].lgOk;setTimeout(()=>{document.getElementById("m-login").classList.remove("on");resetLogin()},1300)}
+};
+
+// reveal
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll(".reveal").forEach(e=>io.observe(e));
+
+let sl="he",st="lime";
+try{sl=localStorage.getItem("sofia-lang")||"he";st=localStorage.getItem("sofia-theme")||"lime"}catch(e){}
+setTheme(st); setLang(T[sl]?sl:"he");
+</script>
+</body>
+</html>
