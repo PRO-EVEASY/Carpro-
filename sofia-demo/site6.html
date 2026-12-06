@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sofia Sapphire</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@200;300;400;500&family=Heebo:wght@200;300;400;500&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion, calm luxury: a private spa and hotel at night
+   IDEA a hotel's suites and treatments brochure: full-bleed photography under frosted glass
+   PICTURE an edge-to-edge triptych of Sofia, a frosted glass card holding her name
+   COLOUR sapphire night ground, pearl, brushed silver, powder pink accent, deep ink
+   TYPE Jost light (Latin/Cyrillic) + Heebo light (Hebrew), one family feel, weight contrast only
+   LAYOUT laptop: triptych fills the screen, glass card at the lower start corner; phone: one photo, card overlapping below */
+:root{color-scheme:light;--sa:#0F2350;--sa2:#0A1838;--pearl:#EEF1F6;--silver:#B9C2D0;--pink:#EBC1CC;--ink:#0B1430;--lb-bg:rgba(10,24,56,.95);--lb-acc:#EEF1F6;--lb-ink:#0B1430;--lb-r:16px}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+html{scroll-behavior:smooth}
+body{background:var(--sa);color:var(--pearl);font:300 17px/1.7 Jost,Heebo,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+:focus-visible{outline:2px solid var(--pink);outline-offset:3px}
+.w{max-width:1240px;margin:0 auto;padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+
+.nav{position:fixed;inset:0 0 auto 0;z-index:30;transition:background .3s}
+.nav.solid{background:rgba(10,24,56,.85);backdrop-filter:blur(14px)}
+.nav .w{display:flex;align-items:center;gap:22px;height:68px}
+.wm{font-weight:300;font-size:22px;letter-spacing:.06em;text-decoration:none;direction:ltr}
+.wm b{font-weight:500}
+.links{display:none;gap:26px;font-size:15px}
+.links a{text-decoration:none;opacity:.85}
+.links a:hover{opacity:1;color:var(--pink)}
+@media(min-width:880px){.links{display:flex}}
+.sp{flex:1}
+.lang{display:flex;gap:2px;border:1px solid rgba(238,241,246,.4);border-radius:999px;padding:3px;direction:ltr;backdrop-filter:blur(8px)}
+.lang button{padding:5px 11px;border-radius:999px;font-size:13px}
+.lang button[aria-pressed=true]{background:var(--pearl);color:var(--ink)}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:12px 28px;border-radius:999px;font-weight:400;font-size:16px;text-decoration:none;transition:background .25s,color .25s}
+.btn.p{background:var(--pink);color:var(--ink)}
+.btn.p:hover{background:var(--pearl)}
+.btn.g{border:1px solid rgba(238,241,246,.6)}
+.btn.g:hover{background:rgba(238,241,246,.12)}
+.btn.k{background:var(--sa);color:var(--pearl)}
+
+/* hero: triptych + glass */
+.hero{position:relative;min-height:min(100svh,940px);display:grid;align-items:end}
+.trip{position:absolute;inset:0;display:grid;grid-template-columns:1fr 1.25fr 1fr}
+.trip img{width:100%;height:100%;object-fit:cover;object-position:50% 14%;display:block}
+.trip::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(10,24,56,.85),rgba(10,24,56,.1) 45%,rgba(10,24,56,.35))}
+@media(max-width:700px){.trip{grid-template-columns:1fr;bottom:34%}.trip img:not(.c){display:none}.hero{min-height:auto;padding-top:62vh}}
+.glass{position:relative;z-index:2;margin-bottom:48px;max-width:560px;padding:clamp(24px,3.4vw,40px);border-radius:24px;background:rgba(15,35,80,.42);border:1px solid rgba(238,241,246,.28);backdrop-filter:blur(18px) saturate(1.2)}
+.glass .k{font-size:15px;color:var(--pink)}
+.glass h1{font-weight:200;font-size:clamp(48px,6.6vw,88px);line-height:1;letter-spacing:-.01em;margin:6px 0 14px;direction:ltr;text-align:start}
+[dir=rtl] .glass h1{text-align:right}
+.glass h1 b{font-weight:400}
+.glass p{font-size:18px;color:#DCE2EE;max-width:38ch}
+.ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+.avail{margin-top:14px;font-size:14px;color:var(--silver)}
+
+.sec{padding-block:clamp(64px,9vw,120px)}
+.head{display:grid;gap:12px;margin-bottom:44px}
+@media(min-width:900px){.head{grid-template-columns:1fr 1fr;align-items:end}}
+h2{font-weight:200;font-size:clamp(40px,5.4vw,70px);line-height:1.02;letter-spacing:-.01em}
+.head p{font-size:18px;color:var(--silver);max-width:46ch}
+.pearl{background:var(--pearl);color:var(--ink)}
+.pearl .head p{color:#4b5873}
+
+/* demos */
+.demos{display:grid;gap:22px}
+@media(min-width:640px){.demos{grid-template-columns:1fr 1fr}}
+@media(min-width:1000px){.demos{grid-template-columns:repeat(3,1fr)}}
+.demo{max-width:400px;width:100%;margin:0 auto}
+.vbox{position:relative;aspect-ratio:9/16;border-radius:20px;overflow:hidden;background:#000;outline:1px solid rgba(185,194,208,.45);outline-offset:6px}
+.vbox video{width:100%;height:100%;object-fit:cover;display:block}
+.vbox.on video{object-fit:contain}
+.play{position:absolute;inset:0;display:grid;place-items:center}
+.play span{width:74px;height:74px;border-radius:50%;background:rgba(238,241,246,.25);border:1px solid rgba(238,241,246,.7);backdrop-filter:blur(10px);display:grid;place-items:center}
+.play svg{width:22px;height:22px;fill:var(--pearl);margin-left:4px}
+.vbox.on .play{display:none}
+.demo h3{font-weight:400;font-size:22px;margin-top:20px}
+.demo p{font-size:15px;color:var(--silver)}
+.fine{font-size:15px;color:var(--silver);margin-top:30px;max-width:62ch}
+.pearl .fine{color:#4b5873}
+
+/* programs: suites */
+.suite{display:grid;gap:0;border-radius:24px;overflow:hidden;background:#fff;margin-bottom:22px;box-shadow:0 1px 0 rgba(11,20,48,.06)}
+@media(min-width:760px){.suite{grid-template-columns:.8fr 1.2fr}.suite:nth-child(even){grid-template-columns:1.2fr .8fr}.suite:nth-child(even) .ph{order:2}}
+.suite .ph{min-height:280px;position:relative}
+.suite .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 15%}
+.suite .b{padding:clamp(26px,4vw,48px);display:flex;flex-direction:column;justify-content:center;gap:10px}
+.suite h3{font-weight:300;font-size:clamp(30px,3.4vw,42px);line-height:1.05}
+.suite .t{font-size:15px;color:#4b5873}
+.suite p{font-size:17px;max-width:40ch}
+.pill{align-self:flex-start;font-size:14px;padding:4px 14px;border-radius:999px;background:var(--pearl);color:var(--sa)}
+.pill.r{background:var(--pink);color:var(--ink)}
+
+/* join: glass over a blurred photo */
+.joinwrap{position:relative;overflow:hidden}
+.joinwrap>img{position:absolute;inset:-40px;width:calc(100% + 80px);height:calc(100% + 80px);object-fit:cover;filter:blur(40px) brightness(.55) saturate(1.1)}
+.joinwrap>.w{position:relative}
+.join{display:grid;gap:22px}
+@media(min-width:800px){.join{grid-template-columns:1fr 1fr}}
+.jc{border-radius:26px;padding:clamp(28px,4vw,44px);background:rgba(15,35,80,.45);border:1px solid rgba(238,241,246,.3);backdrop-filter:blur(16px)}
+.jc.hi{background:rgba(238,241,246,.9);color:var(--ink)}
+.jc h3{font-weight:300;font-size:clamp(32px,3.6vw,44px)}
+.jc .price{color:var(--pink);font-size:17px;margin:6px 0 20px}
+.jc.hi .price{color:#9b4a62}
+.jc ul{list-style:none;display:grid;gap:12px;margin-bottom:28px}
+.jc li{padding-bottom:12px;border-bottom:1px solid rgba(238,241,246,.22)}
+.jc.hi li{border-color:rgba(11,20,48,.12)}
+
+/* steps */
+.steps{list-style:none;display:grid;gap:30px;counter-reset:s}
+@media(min-width:800px){.steps{grid-template-columns:repeat(4,1fr)}}
+.steps li{counter-increment:s;border-top:1px solid var(--silver);padding-top:18px}
+.steps li::before{content:counter(s);display:block;font-weight:200;font-size:56px;line-height:1;color:var(--pink);margin-bottom:10px}
+.steps b{display:block;font-weight:400;font-size:19px}
+.steps span{color:var(--silver);font-size:16px}
+.appline{display:flex;flex-wrap:wrap;gap:18px;align-items:center;margin-top:44px;color:var(--silver)}
+
+/* gallery */
+.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:14px}
+.g{position:relative;border-radius:16px;overflow:hidden;text-align:start}
+.g img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:50% 15%;display:block;transition:transform .6s}
+.g:hover img{transform:scale(1.05)}
+.g span{position:absolute;bottom:10px;inset-inline-start:10px;padding:3px 12px;border-radius:999px;background:rgba(238,241,246,.85);color:var(--ink);font-size:14px;backdrop-filter:blur(6px)}
+
+/* moment */
+.mom{background:var(--pink);color:var(--ink)}
+.mom .w{display:grid;gap:30px;align-items:center}
+@media(min-width:860px){.mom .w{grid-template-columns:1fr 1fr}}
+.mom p{font-size:19px;margin-top:12px;max-width:34ch}
+.orb{width:240px;height:240px;margin:0 auto;border-radius:50%;display:grid;place-items:center;position:relative;background:conic-gradient(var(--sa) var(--p,0%),rgba(15,35,80,.14) 0)}
+.orb::before{content:"";position:absolute;inset:3px;border-radius:50%;background:var(--pink)}
+.orb i{position:absolute;inset:34px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,rgba(255,255,255,.2) 60%);opacity:.8;transform:scale(.7)}
+.orb.run i{animation:br 8s ease-in-out infinite}
+@keyframes br{0%,100%{transform:scale(.7)}50%{transform:scale(1)}}
+.orb b{position:relative;font-weight:200;font-size:58px;direction:ltr}
+.mc{text-align:center}
+.phase{min-height:30px;font-size:20px;margin:10px 0 14px}
+
+footer{background:var(--sa2);padding-block:54px 34px;font-size:15px}
+footer .w{display:grid;gap:20px}
+@media(min-width:800px){footer .w{grid-template-columns:1fr auto;align-items:end}}
+footer nav{display:flex;flex-wrap:wrap;gap:10px 22px}
+footer a{text-decoration:none;color:var(--silver)}
+footer a:hover{color:var(--pink)}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<header class="nav" id="nav">
+  <div class="w">
+    <a class="wm" href="#top">SOFIA <b>KOSTINA</b></a>
+    <nav class="links"><a href="#demos" data-i="n1"></a><a href="#programs" data-i="n2"></a><a href="#join" data-i="n3"></a><a href="#gallery" data-i="n4"></a></nav>
+    <span class="sp"></span>
+    <div class="lang" id="lang"><button data-l="he">עב</button><button data-l="ru">RU</button><button data-l="en">EN</button></div>
+  </div>
+</header>
+
+<section class="hero" id="top">
+  <div class="trip"><img src="img/still-upper-press.jpg" alt=""><img class="c" src="img/stage.jpg" alt="Sofia Kostina"><img src="img/style.webp" alt="" style="object-position:50% 25%"></div>
+  <div class="w" style="width:100%">
+    <div class="glass">
+      <div class="k" data-i="kicker"></div>
+      <h1>Sofia <b>Kostina</b></h1>
+      <p data-i="lead"></p>
+      <div class="ctas"><a class="btn p" href="#programs" data-i="cta1"></a><a class="btn g" href="#demos" data-i="cta2"></a></div>
+      <p class="avail" data-i="avail"></p>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="demos">
+  <div class="w">
+    <div class="head"><h2 data-i="dT"></h2><p data-i="dP"></p></div>
+    <div class="demos">
+      <div class="demo"><div class="vbox"><video src="video/upper.mp4" poster="img/poster-upper.jpg" playsinline preload="metadata"></video><button class="play" aria-label="Play"><span><svg viewBox="0 0 24 24"><path d="M7 4v16l13-8z"/></svg></span></button></div><h3 data-i="v1"></h3><p data-i="v1s"></p></div>
+      <div class="demo"><div class="vbox"><video src="video/glutes.mp4" poster="img/poster-glutes.jpg" playsinline preload="metadata"></video><button class="play" aria-label="Play"><span><svg viewBox="0 0 24 24"><path d="M7 4v16l13-8z"/></svg></span></button></div><h3 data-i="v2"></h3><p data-i="v2s"></p></div>
+      <div class="demo"><div class="vbox"><video src="video/squat.mp4" poster="img/poster-squat.jpg" playsinline preload="metadata" muted></video><button class="play" aria-label="Play"><span><svg viewBox="0 0 24 24"><path d="M7 4v16l13-8z"/></svg></span></button></div><h3 data-i="v3"></h3><p data-i="v3s"></p></div>
+    </div>
+    <p class="fine" data-i="dNote"></p>
+  </div>
+</section>
+
+<section class="pearl sec" id="programs">
+  <div class="w">
+    <div class="head"><h2 data-i="prT"></h2><p data-i="prP"></p></div>
+    <article class="suite"><div class="ph"><img src="img/home-1.webp" alt=""></div><div class="b"><span class="pill r" data-i="ready"></span><h3 data-i="p1"></h3><span class="t" data-i="p1t"></span><p data-i="p1d"></p></div></article>
+    <article class="suite"><div class="ph"><img src="img/still-glute-kick.jpg" alt=""></div><div class="b"><span class="pill r" data-i="ready"></span><h3 data-i="p3"></h3><span class="t" data-i="p3t"></span><p data-i="p3d"></p></div></article>
+    <article class="suite"><div class="ph"><img src="img/still-upper-raise.jpg" alt=""></div><div class="b"><span class="pill r" data-i="ready"></span><h3 data-i="p4"></h3><span class="t" data-i="p4t"></span><p data-i="p4d"></p></div></article>
+    <article class="suite"><div class="ph"><img src="img/home-2.webp" alt=""></div><div class="b"><span class="pill" data-i="soon"></span><h3 data-i="p2"></h3><span class="t" data-i="p2t"></span><p data-i="p2d"></p></div></article>
+  </div>
+</section>
+
+<section class="sec joinwrap" id="join">
+  <img src="img/stage.jpg" alt="">
+  <div class="w">
+    <div class="head"><h2 data-i="jT"></h2><p data-i="jP" style="color:#DCE2EE"></p></div>
+    <div class="join">
+      <div class="jc"><h3 data-i="j1"></h3><p class="price" data-i="tbd"></p><ul><li data-i="j1a"></li><li data-i="j1b"></li><li data-i="j1c"></li></ul><a class="btn g" href="#join" data-i="choose"></a></div>
+      <div class="jc hi"><h3 data-i="j2"></h3><p class="price" data-i="tbd"></p><ul><li data-i="j2a"></li><li data-i="j2b"></li><li data-i="j2c"></li></ul><a class="btn k" href="#join" data-i="choose"></a></div>
+    </div>
+    <p class="fine" data-i="jNote" style="color:#DCE2EE"></p>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="w">
+    <div class="head"><h2 data-i="sT"></h2></div>
+    <ol class="steps"><li><b data-i="s1"></b><span data-i="s1d"></span></li><li><b data-i="s2"></b><span data-i="s2d"></span></li><li><b data-i="s3"></b><span data-i="s3d"></span></li><li><b data-i="s4"></b><span data-i="s4d"></span></li></ol>
+    <div class="appline"><a class="btn p" href="app.html" data-i="openApp"></a><span data-i="appNote"></span></div>
+  </div>
+</section>
+
+<section class="pearl sec" id="gallery">
+  <div class="w">
+    <div class="head"><h2 data-i="gT"></h2><p data-i="gP"></p></div>
+    <div class="gal" id="gal"></div>
+  </div>
+</section>
+
+<section class="sec mom">
+  <div class="w">
+    <div><h2 data-i="mT"></h2><p data-i="mD"></p></div>
+    <div class="mc"><div class="orb" id="br"><i></i><b id="tm">3:00</b></div><div class="phase" id="ph"></div><button class="btn k" id="mb"></button></div>
+  </div>
+</section>
+
+<footer>
+  <div class="w">
+    <div><div class="wm">SOFIA <b>KOSTINA</b></div><p style="margin-top:8px;color:var(--silver)" data-i="foot"></p></div>
+    <div>
+      <nav><a href="https://wa.me/972502537201" target="_blank" rel="noopener"><span data-i="wa"></span> <bdi dir="ltr">+972 50-253-7201</bdi></a><a href="#" data-i="privacy"></a><a href="app.html" data-i="app"></a></nav>
+      <nav style="margin-top:10px"><span data-i="ver" style="color:var(--silver)"></span><a href="index.html">1</a><a href="site2.html">2</a><a href="site3.html">3</a><a href="site4.html">4</a><a href="site5.html">5</a><a href="site7.html">7</a></nav>
+    </div>
+  </div>
+</footer>
+<script src="content.js"></script>
+<script>{const n=document.getElementById("nav");const f=()=>n.classList.toggle("solid",scrollY>40);addEventListener("scroll",f,{passive:true});f();}</script>
+</body>
+</html>
